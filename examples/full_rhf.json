@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "calculation": "rhf",
+  "solver": {
+    "z": 8,
+    "n": 8,
+    "parameter_set": "PKO1",
+    "shells": 8,
+    "kappa_max": 3,
+    "spacing": 0.12,
+    "radius": 14.4,
+    "oscillator_length": null,
+    "mixing": 0.25,
+    "tolerance": 2e-06,
+    "max_iterations": 250,
+    "check_variation": false,
+    "backend": "python",
+    "threads": 1,
+    "fock_outer_workers": 1,
+    "scf": "anderson",
+    "fock_scale": 1.0,
+    "isovector_fock_scale": 1.0,
+    "pion_vertex_scale": 1.0,
+    "rho_tensor_vertex_scale": 1.0,
+    "derivative_cusp_correction": true,
+    "physical_profile": null,
+    "delta_extension": null,
+    "resolved_parameter_profile": null,
+    "fock_acceleration": "auto",
+    "initial_fields": {
+      "upper_depth_mev": -60.0,
+      "lower_depth_mev": 700.0,
+      "radius_coefficient_fm": 1.2,
+      "diffuseness_fm": 0.65
+    },
+    "restart_file": null,
+    "checkpoint_interval": 0,
+    "anderson": {
+      "history": 6,
+      "start": 3,
+      "regularization": 1e-10,
+      "max_condition": 10000000000.0,
+      "max_coefficient_norm": 100.0,
+      "max_step_factor": 8.0,
+      "growth_limit": 1.5,
+      "nondecrease_limit": null,
+      "backoff_factor": 0.5,
+      "coefficient_policy": "fallback",
+      "ph_scale_mev": 100.0,
+      "pp_scale_mev": 1.0
+    },
+    "energy_tolerance": null
+  },
+  "parameter_overrides": {},
+  "output": {
+    "directory": "output/full_rhf",
+    "checkpoint": true,
+    "profiles": true,
+    "observables": {
+      "energy_cm": "microscopic",
+      "radius_cm": "microscopic",
+      "proton_charge_r2_fm2": 0.64,
+      "neutron_charge_r2_fm2": 0.0
+    }
+  }
+}

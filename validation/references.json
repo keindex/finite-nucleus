@@ -1,0 +1,119 @@
+[
+  {
+    "case": "PKO1_O16",
+    "energy_mev": -128.325,
+    "radius_fm": 2.6763,
+    "energy_field": "energy_with_long2006_componentwise_cm",
+    "radius_field": "intrinsic",
+    "source": "Long2006 Tables IV,V",
+    "url": "https://arxiv.org/abs/nucl-th/0608009v4"
+  },
+  {
+    "case": "PKO1_Ca48",
+    "energy_mev": -417.372,
+    "radius_fm": 3.4506,
+    "energy_field": "energy_with_long2006_componentwise_cm",
+    "radius_field": "intrinsic",
+    "source": "Long2006 Tables IV,V",
+    "url": "https://arxiv.org/abs/nucl-th/0608009v4"
+  },
+  {
+    "case": "PKO2_O16",
+    "energy_mev": -126.942,
+    "radius_fm": 2.6593,
+    "energy_field": "energy_with_long2006_componentwise_cm",
+    "radius_field": "intrinsic",
+    "source": "Long2006 Tables IV,V",
+    "url": "https://arxiv.org/abs/nucl-th/0608009v4"
+  },
+  {
+    "case": "PKO2_Ca48",
+    "energy_mev": -415.554,
+    "radius_fm": 3.45,
+    "energy_field": "energy_with_long2006_componentwise_cm",
+    "radius_field": "intrinsic",
+    "source": "Long2006 Tables IV,V",
+    "url": "https://arxiv.org/abs/nucl-th/0608009v4"
+  },
+  {
+    "case": "PKO3_O16",
+    "energy_mev": -128.345,
+    "radius_fm": 2.6871,
+    "energy_field": "energy_with_long2006_componentwise_cm",
+    "radius_field": "intrinsic",
+    "source": "Long2006 Tables IV,V",
+    "url": "https://arxiv.org/abs/nucl-th/0608009v4"
+  },
+  {
+    "case": "PKO3_Ca48",
+    "energy_mev": -416.799,
+    "radius_fm": 3.4594,
+    "energy_field": "energy_with_long2006_componentwise_cm",
+    "radius_field": "intrinsic",
+    "source": "Long2006 Tables IV,V",
+    "url": "https://arxiv.org/abs/nucl-th/0608009v4"
+  },
+  {
+    "case": "DD-ME2_O16",
+    "energy_mev": -127.75,
+    "radius_fm": 2.727,
+    "energy_field": "energy_with_microscopic_cm",
+    "radius_field": "simple",
+    "source": "Wei2020 Tables 3,4,5",
+    "url": "https://cpc.ihep.ac.cn/article/doi/10.1088/1674-1137/44/7/074107"
+  },
+  {
+    "case": "DD-ME2_Ca48",
+    "energy_mev": -414.46,
+    "radius_fm": 3.474,
+    "energy_field": "energy_with_microscopic_cm",
+    "radius_field": "simple",
+    "source": "Wei2020 Tables 3,4,5",
+    "url": "https://cpc.ihep.ac.cn/article/doi/10.1088/1674-1137/44/7/074107"
+  },
+  {
+    "case": "PKA1_O16",
+    "energy_mev": -126.84,
+    "radius_fm": 2.859,
+    "energy_field": "energy_with_microscopic_cm",
+    "radius_field": "simple",
+    "source": "Wei2020 Tables 3,4,5",
+    "url": "https://cpc.ihep.ac.cn/article/doi/10.1088/1674-1137/44/7/074107"
+  },
+  {
+    "case": "PKO1_O18_rhfb",
+    "energy_mev": -140.98,
+    "radius_fm": 2.72,
+    "energy_field": "energy_with_microscopic_cm",
+    "radius_field": "simple",
+    "source": "Wei2020 Tables 3,4,5",
+    "url": "https://cpc.ihep.ac.cn/article/doi/10.1088/1674-1137/44/7/074107"
+  },
+  {
+    "case": "DD-ME2_O18_rhb",
+    "energy_mev": -139.54,
+    "radius_fm": 2.724,
+    "energy_field": "energy_with_microscopic_cm",
+    "radius_field": "simple",
+    "source": "Wei2020 Tables 3,4,5",
+    "url": "https://cpc.ihep.ac.cn/article/doi/10.1088/1674-1137/44/7/074107"
+  },
+  {
+    "case": "PKO1_Sn120_rhfb",
+    "energy_mev": -1018.91,
+    "radius_fm": 4.628,
+    "energy_field": "energy_with_microscopic_cm",
+    "radius_field": "simple",
+    "source": "Wei2020 Tables 3,4,5",
+    "url": "https://cpc.ihep.ac.cn/article/doi/10.1088/1674-1137/44/7/074107"
+  },
+  {
+    "case": "DD-ME2_Sn120_rhb",
+    "energy_mev": -1018.0,
+    "radius_fm": 4.643,
+    "energy_field": "energy_with_microscopic_cm",
+    "radius_field": "simple",
+    "source": "Wei2020 Tables 3,4,5",
+    "url": "https://cpc.ihep.ac.cn/article/doi/10.1088/1674-1137/44/7/074107"
+  }
+]

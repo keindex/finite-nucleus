@@ -1,0 +1,1323 @@
+[
+  {
+    "id": "DD-ME2_Ca48_architecture",
+    "title": "DD-ME2 / ⁴⁸Ca 球形 Hartree 计算",
+    "subtitle": "密度依赖顶角 → Hartree 场与重排项 → 自洽收敛 → 可观测量",
+    "description": "依据现有输入和 Python 源码的计算流程；非本次新运行结果。Fock 和配对关闭。只有外层场残差及已启用的能量判据满足后才进入后处理。",
+    "rows": [
+      [
+        {
+          "id": "A",
+          "title": "输入与 DD-ME2 参数",
+          "lines": [
+            "$Z=20,\\quad N=28,\\quad A=48$",
+            "rh：Fock 与配对关闭"
+          ],
+          "kind": "input",
+          "sources": [
+            "src/finite_nucleus/config/cli.py",
+            "src/finite_nucleus/config/resolution.py",
+            "src/finite_nucleus/interactions/parameters.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "B",
+          "title": "网格与 Dirac HO 基组",
+          "lines": [
+            "$r_i=i\\Delta r,\\quad G,F,T_\\kappa$",
+            "$\\Delta r=0.1\\ \\mathrm{fm}$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py",
+            "src/finite_nucleus/basis/radial.py"
+          ]
+        },
+        {
+          "id": "C",
+          "title": "初始势或恢复检查点",
+          "lines": [
+            "Woods–Saxon 初态",
+            "重启时重新建立混合器历史"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/solver_controls.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "D",
+          "title": "Dirac 对角化",
+          "lines": [
+            "$(T_\\kappa+V_{t\\kappa})v_a=\\epsilon_av_a$",
+            "$t=n,p$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py"
+          ]
+        },
+        {
+          "id": "E",
+          "title": "填充正能轨道",
+          "lines": [
+            "$\\epsilon_a>0,\\quad d_\\kappa=2|\\kappa|$",
+            "$N=28,\\quad Z=20$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "F",
+          "title": "正规密度矩阵",
+          "lines": [
+            "$\\rho_{t\\kappa}=\\sum_{a\\in\\mathrm{occ}}n_av_av_a^{\\mathsf{T}}$",
+            "$n_a=1$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py"
+          ]
+        },
+        {
+          "id": "G",
+          "title": "重构径向密度与场源",
+          "lines": [
+            "$\\rho_B=\\rho_n+\\rho_p$",
+            "$\\rho_s,\\quad\\rho_3=\\rho_n-\\rho_p$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/functionals/functional.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "H",
+          "title": "密度依赖顶角及导数",
+          "lines": [
+            "$g_c(\\rho_B),\\quad dg_c/d\\rho_B$",
+            "$\\rho_0=0.152\\ \\mathrm{fm}^{-3}$"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/interactions/parameters.py"
+          ]
+        },
+        {
+          "id": "I",
+          "title": "Hartree 与库仑场",
+          "lines": [
+            "$\\phi_c=s_c\\hbar c\\,\\mathsf{K}_c[qg_cS_c]$",
+            "$U_c=g_c\\phi_c$"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/functionals/functional.py",
+            "src/finite_nucleus/numerics/radial.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "J",
+          "title": "重排项与新势投影",
+          "lines": [
+            "$R=\\sum_c\\frac{dg_c}{d\\rho_B}\\phi_cS_c$",
+            "$V_n,V_p,S\\ \\to\\ V_{t\\kappa}$"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/functionals/functional.py"
+          ]
+        },
+        {
+          "id": "K",
+          "title": "能量与场残差",
+          "lines": [
+            "$E_{\\mathrm{no\\,CM}}=K+\\sum_cE_c^{\\mathrm{dir}}-AM$",
+            "$\\mathcal{R}=\\max|V^{\\mathrm{new}}-V^{\\mathrm{old}}|$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/functionals/functional.py",
+            "src/finite_nucleus/solvers/spherical.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "L",
+          "title": "外层收敛？",
+          "lines": [
+            "$\\mathcal{R}<10^{-5}\\ \\mathrm{MeV}$",
+            "及已启用的能量判据"
+          ],
+          "kind": "decision",
+          "sources": [
+            "src/finite_nucleus/solvers/spherical.py",
+            "src/finite_nucleus/solvers/solver_controls.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "M",
+          "title": "Anderson 混合 / 线性回退",
+          "lines": [
+            "$\\alpha=0.25$",
+            "未收敛则更新势并继续"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/scf_mixing.py",
+            "src/finite_nucleus/solvers/spherical.py"
+          ]
+        },
+        {
+          "id": "N",
+          "title": "收敛后处理",
+          "lines": [
+            "半径、质心与电荷半径修正",
+            "轨道旋转变分检查可选"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/spherical.py",
+            "src/finite_nucleus/observables/spherical_cm.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "O",
+          "title": "按设置写输出文件",
+          "lines": [
+            "result、history、status",
+            "profiles、state"
+          ],
+          "kind": "output",
+          "sources": [
+            "src/finite_nucleus/config/runtime.py",
+            "src/finite_nucleus/solvers/solver_controls.py",
+            "src/finite_nucleus/solvers/results.py"
+          ]
+        }
+      ]
+    ],
+    "edges": [
+      {
+        "source": "A",
+        "target": "B",
+        "condition": ""
+      },
+      {
+        "source": "B",
+        "target": "C",
+        "condition": ""
+      },
+      {
+        "source": "C",
+        "target": "D",
+        "condition": ""
+      },
+      {
+        "source": "D",
+        "target": "E",
+        "condition": ""
+      },
+      {
+        "source": "E",
+        "target": "F",
+        "condition": ""
+      },
+      {
+        "source": "F",
+        "target": "G",
+        "condition": ""
+      },
+      {
+        "source": "G",
+        "target": "H",
+        "condition": ""
+      },
+      {
+        "source": "H",
+        "target": "I",
+        "condition": ""
+      },
+      {
+        "source": "I",
+        "target": "J",
+        "condition": ""
+      },
+      {
+        "source": "J",
+        "target": "K",
+        "condition": ""
+      },
+      {
+        "source": "K",
+        "target": "L",
+        "condition": ""
+      },
+      {
+        "source": "L",
+        "target": "M",
+        "condition": "否"
+      },
+      {
+        "source": "M",
+        "target": "D",
+        "condition": ""
+      },
+      {
+        "source": "L",
+        "target": "N",
+        "condition": "是"
+      },
+      {
+        "source": "N",
+        "target": "O",
+        "condition": ""
+      }
+    ]
+  },
+  {
+    "id": "PKA1_O16_architecture",
+    "title": "PKA1 / O16 球形 RHF 计算",
+    "subtitle": "完整正规密度 → Hartree 与 Fock → 自洽场 → 后处理",
+    "description": "PKA1 O16 示例的 RHF 流程，保留普通交换、导数顶角、张量直接贡献和密度依赖重排；图示不代表一次新计算。",
+    "rows": [
+      [
+        {
+          "id": "A",
+          "title": "PKA1 示例输入",
+          "lines": [
+            "$Z=N=8,\\quad A=16$",
+            "calculation=rhf"
+          ],
+          "kind": "input",
+          "sources": [
+            "src/finite_nucleus/application.py",
+            "src/finite_nucleus/config/cli.py"
+          ]
+        },
+        {
+          "id": "B",
+          "title": "配置解析与参数校验",
+          "lines": [
+            "HO 主壳截断 12；Anderson 混合",
+            "默认完整交换与导数顶角"
+          ],
+          "kind": "input",
+          "sources": [
+            "src/finite_nucleus/config/resolution.py",
+            "src/finite_nucleus/interactions/parameters.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "C",
+          "title": "网格与 Dirac HO 基",
+          "lines": [
+            "$G_{n\\kappa},F_{n\\kappa},T_\\kappa$",
+            "$\\Delta r=0.1\\,\\mathrm{fm}$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py",
+            "src/finite_nucleus/basis/radial.py"
+          ]
+        },
+        {
+          "id": "D",
+          "title": "密度依赖顶角",
+          "lines": [
+            "$g_\\sigma,g_\\omega,g_\\rho$",
+            "$f_\\pi,f_\\rho,\\quad x=\\rho_B/\\rho_0$"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/interactions/parameters.py"
+          ]
+        },
+        {
+          "id": "E",
+          "title": "初始化单粒子势",
+          "lines": [
+            "Woods–Saxon 初始场",
+            "或通过身份校验的重启"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/solver_controls.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "F",
+          "title": "Dirac 对角化",
+          "lines": [
+            "$h_{t\\kappa}v_a=\\epsilon_av_a$",
+            "$\\epsilon_a>0$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py"
+          ]
+        },
+        {
+          "id": "G",
+          "title": "占据与完整正规密度",
+          "lines": [
+            "$\\rho_{t\\kappa}=\\sum_{a\\in\\mathrm{occ}}v_av_a^{\\mathsf{T}}$",
+            "$\\mathcal{D}(r,r^\\prime)=B\\rho B^{\\mathsf{T}}$"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py",
+            "src/finite_nucleus/functionals/functional.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "H",
+          "title": "局域 Hartree 场",
+          "lines": [
+            "$\\sigma,\\omega,\\rho,\\mathrm{Coulomb}$",
+            "$U_c=g_c\\phi_c$"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/functionals/functional.py",
+            "src/finite_nucleus/numerics/radial.py"
+          ]
+        },
+        {
+          "id": "I",
+          "title": "非局域普通 Fock",
+          "lines": [
+            "$\\Sigma^F[\\mathcal{D}(r,r^\\prime)]$",
+            "含质子 Coulomb 交换"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/functionals/functional.py",
+            "src/finite_nucleus/numerics/native.py"
+          ]
+        },
+        {
+          "id": "J",
+          "title": "导数顶角与接触反项",
+          "lines": [
+            "$\\pi_{\\mathrm{PV}},\\rho_{\\mathrm{T}},\\rho_{\\mathrm{VT}}$",
+            "含 rho 张量与混合直接项"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/functionals/derivative_channels.py",
+            "src/finite_nucleus/numerics/derivative_radial.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "K",
+          "title": "汇总重排项与单粒子场",
+          "lines": [
+            "$R=R_D+R_F+R_{\\mathrm{der}}$",
+            "$V=V^{\\mathrm{loc}}+\\Sigma^F_{\\mathrm{ord}}+V_{\\mathrm{der}}$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/functionals/functional.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "L",
+          "title": "能量与场残差",
+          "lines": [
+            "$E=K+\\sum_c(E_c^D+E_c^F)-AM$",
+            "$\\mathcal{R}=\\max|V^{\\mathrm{new}}-V^{\\mathrm{old}}|$"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/functionals/functional.py",
+            "src/finite_nucleus/solvers/spherical.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "M",
+          "title": "满足收敛条件？",
+          "lines": [
+            "$\\mathcal{R}<10^{-5}\\,\\mathrm{MeV}$",
+            "以及已启用的能量判据"
+          ],
+          "kind": "decision",
+          "sources": [
+            "src/finite_nucleus/solvers/spherical.py",
+            "src/finite_nucleus/solvers/solver_controls.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "N",
+          "title": "混合后继续 SCF",
+          "lines": [
+            "Anderson 更新或线性回退",
+            "$\\alpha=0.25$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/scf_mixing.py",
+            "src/finite_nucleus/solvers/spherical.py"
+          ]
+        },
+        {
+          "id": "O",
+          "title": "收敛后处理",
+          "lines": [
+            "半径与质心修正",
+            "可选轨道旋转变分检查"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/spherical.py",
+            "src/finite_nucleus/observables/spherical_cm.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "P",
+          "title": "按配置输出结果",
+          "lines": [
+            "result.json, history.json, status.json",
+            "profiles 与 state 由开关控制"
+          ],
+          "kind": "output",
+          "sources": [
+            "src/finite_nucleus/config/runtime.py",
+            "src/finite_nucleus/solvers/results.py"
+          ]
+        }
+      ]
+    ],
+    "edges": [
+      {
+        "source": "A",
+        "target": "B",
+        "condition": ""
+      },
+      {
+        "source": "B",
+        "target": "C",
+        "condition": ""
+      },
+      {
+        "source": "B",
+        "target": "D",
+        "condition": ""
+      },
+      {
+        "source": "B",
+        "target": "E",
+        "condition": ""
+      },
+      {
+        "source": "C",
+        "target": "F",
+        "condition": ""
+      },
+      {
+        "source": "D",
+        "target": "F",
+        "condition": ""
+      },
+      {
+        "source": "E",
+        "target": "F",
+        "condition": ""
+      },
+      {
+        "source": "F",
+        "target": "G",
+        "condition": ""
+      },
+      {
+        "source": "G",
+        "target": "H",
+        "condition": ""
+      },
+      {
+        "source": "G",
+        "target": "I",
+        "condition": ""
+      },
+      {
+        "source": "G",
+        "target": "J",
+        "condition": ""
+      },
+      {
+        "source": "H",
+        "target": "K",
+        "condition": ""
+      },
+      {
+        "source": "I",
+        "target": "K",
+        "condition": ""
+      },
+      {
+        "source": "J",
+        "target": "K",
+        "condition": ""
+      },
+      {
+        "source": "K",
+        "target": "L",
+        "condition": ""
+      },
+      {
+        "source": "L",
+        "target": "M",
+        "condition": ""
+      },
+      {
+        "source": "M",
+        "target": "N",
+        "condition": "否"
+      },
+      {
+        "source": "N",
+        "target": "F",
+        "condition": "继续迭代"
+      },
+      {
+        "source": "M",
+        "target": "O",
+        "condition": "是"
+      },
+      {
+        "source": "O",
+        "target": "P",
+        "condition": ""
+      }
+    ]
+  },
+  {
+    "id": "NL3_Ca48_architecture",
+    "title": "NL3 / ⁴⁸Ca 非线性 Hartree 计算",
+    "subtitle": "外层轨道与密度更新 → 内层介子场求根 → 外层收敛 → 后处理",
+    "description": "依据现有输入和 Python 源码的计算流程；非本次新运行结果。NL3 常顶角无密度依赖重排项；非线性介子积分方程在每轮外层更新中用解析 Jacobian 求解。Fock 和配对关闭。",
+    "rows": [
+      [
+        {
+          "id": "A",
+          "title": "输入与 NL3 常顶角参数",
+          "lines": [
+            "$Z=20,\\quad N=28,\\quad A=48$",
+            "rh：Fock 与配对关闭"
+          ],
+          "kind": "input",
+          "sources": [
+            "src/finite_nucleus/config/cli.py",
+            "src/finite_nucleus/config/resolution.py",
+            "src/finite_nucleus/interactions/parameters.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "B",
+          "title": "网格与 Dirac HO 基组",
+          "lines": [
+            "$r_i=i\\Delta r,\\quad G,F,T_\\kappa$",
+            "$\\Delta r=0.1\\ \\mathrm{fm}$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py",
+            "src/finite_nucleus/basis/radial.py"
+          ]
+        },
+        {
+          "id": "C",
+          "title": "初始势或恢复检查点",
+          "lines": [
+            "Woods–Saxon 初态",
+            "重启时重新建立混合器历史"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/solver_controls.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "D",
+          "title": "Dirac 对角化",
+          "lines": [
+            "$(T_\\kappa+V_{t\\kappa})v_a=\\epsilon_av_a$",
+            "$t=n,p$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py"
+          ]
+        },
+        {
+          "id": "E",
+          "title": "填充正能轨道",
+          "lines": [
+            "$\\epsilon_a>0,\\quad d_\\kappa=2|\\kappa|$",
+            "$N=28,\\quad Z=20$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "F",
+          "title": "正规密度矩阵",
+          "lines": [
+            "$\\rho_{t\\kappa}=\\sum_{a\\in\\mathrm{occ}}n_av_av_a^{\\mathsf{T}}$",
+            "$n_a=1$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py"
+          ]
+        },
+        {
+          "id": "G",
+          "title": "重构径向密度与场源",
+          "lines": [
+            "$\\rho_B=\\rho_n+\\rho_p$",
+            "$\\rho_s,\\quad\\rho_3=\\rho_n-\\rho_p$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/functionals/functional.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "H",
+          "title": "非线性积分方程",
+          "lines": [
+            "$F(\\Phi,W,B)=0$",
+            "常顶角；构造解析 Jacobian"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/interactions/nonlinear_meson.py",
+            "src/finite_nucleus/numerics/radial.py"
+          ]
+        },
+        {
+          "id": "I",
+          "title": "内层介子求根及库仑场",
+          "lines": [
+            "$\\max|F|\\leq2\\times10^{-8}\\ \\mathrm{MeV}$",
+            "内层失败则终止"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/interactions/nonlinear_meson.py",
+            "src/finite_nucleus/functionals/functional.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "J",
+          "title": "组装新势并投影",
+          "lines": [
+            "$S=-\\Phi,\\quad R=0$",
+            "$V_n=W+B/2,\\quad V_p=W-B/2+U_C$"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/functionals/functional.py"
+          ]
+        },
+        {
+          "id": "K",
+          "title": "能量与外层场残差",
+          "lines": [
+            "$E_{\\mathrm{no\\,CM}}=K+E_{\\mathrm{half}}+\\Delta E_\\sigma-AM$",
+            "$\\mathcal{R}=\\max|V^{\\mathrm{new}}-V^{\\mathrm{old}}|$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/interactions/nonlinear_meson.py",
+            "src/finite_nucleus/functionals/functional.py",
+            "src/finite_nucleus/solvers/spherical.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "L",
+          "title": "外层收敛？",
+          "lines": [
+            "$\\mathcal{R}<10^{-5}\\ \\mathrm{MeV}$",
+            "及已启用的能量判据"
+          ],
+          "kind": "decision",
+          "sources": [
+            "src/finite_nucleus/solvers/spherical.py",
+            "src/finite_nucleus/solvers/solver_controls.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "M",
+          "title": "Anderson 混合 / 线性回退",
+          "lines": [
+            "$\\alpha=0.25$",
+            "未收敛则更新势并继续"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/scf_mixing.py",
+            "src/finite_nucleus/solvers/spherical.py"
+          ]
+        },
+        {
+          "id": "N",
+          "title": "收敛后处理",
+          "lines": [
+            "半径、质心与电荷半径修正",
+            "本示例启用轨道旋转变分检查"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/spherical.py",
+            "src/finite_nucleus/observables/spherical_cm.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "O",
+          "title": "按设置写输出文件",
+          "lines": [
+            "result、history、status",
+            "profiles、state"
+          ],
+          "kind": "output",
+          "sources": [
+            "src/finite_nucleus/config/runtime.py",
+            "src/finite_nucleus/solvers/solver_controls.py",
+            "src/finite_nucleus/solvers/results.py"
+          ]
+        }
+      ]
+    ],
+    "edges": [
+      {
+        "source": "A",
+        "target": "B",
+        "condition": ""
+      },
+      {
+        "source": "B",
+        "target": "C",
+        "condition": ""
+      },
+      {
+        "source": "C",
+        "target": "D",
+        "condition": ""
+      },
+      {
+        "source": "D",
+        "target": "E",
+        "condition": ""
+      },
+      {
+        "source": "E",
+        "target": "F",
+        "condition": ""
+      },
+      {
+        "source": "F",
+        "target": "G",
+        "condition": ""
+      },
+      {
+        "source": "G",
+        "target": "H",
+        "condition": ""
+      },
+      {
+        "source": "H",
+        "target": "I",
+        "condition": ""
+      },
+      {
+        "source": "I",
+        "target": "J",
+        "condition": ""
+      },
+      {
+        "source": "J",
+        "target": "K",
+        "condition": ""
+      },
+      {
+        "source": "K",
+        "target": "L",
+        "condition": ""
+      },
+      {
+        "source": "L",
+        "target": "M",
+        "condition": "否"
+      },
+      {
+        "source": "M",
+        "target": "D",
+        "condition": ""
+      },
+      {
+        "source": "L",
+        "target": "N",
+        "condition": "是"
+      },
+      {
+        "source": "N",
+        "target": "O",
+        "condition": ""
+      }
+    ]
+  },
+  {
+    "id": "RHFB_architecture",
+    "title": "RHFB 球形自洽计算",
+    "subtitle": "PKO1 / ¹⁸O 示例：粒子数内循环与 ph / pp 双场外循环",
+    "description": "配置进入Dirac基组、ph与pp相互作用构造。固定ph及pp场时求解Dirac-Nambu矩阵并满足中子和质子粒子数约束，再生成正规和异常密度并更新双场。未收敛则混合再迭代，收敛后计算正规基、配对隙、半径及质心修正并输出。",
+    "rows": [
+      [
+        {
+          "id": "A",
+          "title": "输入与配置校验",
+          "lines": [
+            "PKO1 / RHFB / Gogny D1S",
+            "$Z=8,\\ N=10,\\ A=18$"
+          ],
+          "kind": "input",
+          "sources": [
+            "src/finite_nucleus/config/cli.py",
+            "src/finite_nucleus/config/resolution.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "B",
+          "title": "Dirac 谐振子基",
+          "lines": [
+            "$r_i,w_i,\\ G,F,T_\\kappa$",
+            "$d_\\kappa=2|\\kappa|$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/basis/spherical_basis.py",
+            "src/finite_nucleus/basis/radial.py"
+          ]
+        },
+        {
+          "id": "C",
+          "title": "ph 泛函",
+          "lines": [
+            "Hartree + Fock + 重排",
+            "$V=V^H+V^F+V^R$"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/functionals/parallel_functional.py",
+            "src/finite_nucleus/functionals/functional.py",
+            "src/finite_nucleus/numerics/radial.py"
+          ]
+        },
+        {
+          "id": "D",
+          "title": "pp 有限程配对核",
+          "lines": [
+            "Gogny D1S；可选 TMR",
+            "$\\Delta=s_t\\mathcal{P}[\\kappa^{pp}]$"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/pairing/pairing.py",
+            "src/finite_nucleus/pairing/separable_pairing.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "E",
+          "title": "初始场或检查点",
+          "lines": [
+            "Woods-Saxon ph / pp",
+            "$V^{(0)},\\ \\Delta^{(0)}$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/solver_controls.py",
+            "src/finite_nucleus/solvers/rhfb.py"
+          ]
+        },
+        {
+          "id": "F",
+          "title": "Dirac 海分支约定",
+          "lines": [
+            "full：完整空间平稳分支",
+            "projected：正能投影诊断"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/pairing/dirac_bogoliubov.py",
+            "src/finite_nucleus/pairing/bogoliubov.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "G",
+          "title": "内层 Bogoliubov 与粒子数根求解",
+          "lines": [
+            "$\\mathcal{H}(\\mu_t)(U,V)^{\\mathsf{T}}=E(U,V)^{\\mathsf{T}}$",
+            "$\\sum_\\kappa d_\\kappa\\mathrm{Tr}\\rho_{t\\kappa}=N_t$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/pairing/dirac_bogoliubov.py",
+            "src/finite_nucleus/pairing/bogoliubov.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "H",
+          "title": "正规与异常密度",
+          "lines": [
+            "$\\rho=VV^{\\mathsf{T}}$",
+            "$\\kappa^{pp}=\\frac{VU^{\\mathsf{T}}+UV^{\\mathsf{T}}}{2}$",
+            "保留非对角元"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/pairing/bogoliubov.py",
+            "src/finite_nucleus/solvers/rhfb.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "I",
+          "title": "更新 ph 场",
+          "lines": [
+            "$V^{\\mathrm{new}}=V^H[\\rho]+V^F[\\rho]+V^R[\\rho]$"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/functionals/parallel_functional.py",
+            "src/finite_nucleus/functionals/functional.py"
+          ]
+        },
+        {
+          "id": "J",
+          "title": "更新 pp 场",
+          "lines": [
+            "$\\Delta^{\\mathrm{new}}=s_t\\mathcal{P}[\\kappa^{pp}]$",
+            "中子、质子可分别缩放"
+          ],
+          "kind": "physics",
+          "sources": [
+            "src/finite_nucleus/solvers/rhfb.py",
+            "src/finite_nucleus/pairing/pairing.py",
+            "src/finite_nucleus/pairing/separable_pairing.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "K",
+          "title": "本轮总能量",
+          "lines": [
+            "$E=E_{ph}+E_{\\mathrm{pair},n}+E_{\\mathrm{pair},p}$",
+            "$E_{\\mathrm{pair}}=-\\frac{1}{2}\\sum_\\kappa d_\\kappa\\mathrm{Tr}(\\Delta\\kappa^{pp})$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/rhfb.py",
+            "src/finite_nucleus/pairing/pairing.py",
+            "src/finite_nucleus/pairing/separable_pairing.py"
+          ]
+        },
+        {
+          "id": "L",
+          "title": "双场残差",
+          "lines": [
+            "$\\mathcal{R}_{ph}=\\max|V^{\\mathrm{new}}-V|$",
+            "$\\mathcal{R}_{pp}=\\max|\\Delta^{\\mathrm{new}}-\\Delta|$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/rhfb.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "M",
+          "title": "同时满足 ph / pp 收敛条件？",
+          "lines": [
+            "$\\mathcal{R}_{ph}<\\epsilon_{ph},\\quad\\mathcal{R}_{pp}<\\epsilon_{pp}$",
+            "并满足已启用的能量差判据"
+          ],
+          "kind": "decision",
+          "sources": [
+            "src/finite_nucleus/solvers/rhfb.py",
+            "src/finite_nucleus/solvers/solver_controls.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "N",
+          "title": "联合混合 ph / pp 场",
+          "lines": [
+            "Anderson 或分别线性混合",
+            "$V\\leftarrow V+\\alpha_{ph}(V^{\\mathrm{new}}-V)$",
+            "$\\Delta\\leftarrow\\Delta+\\alpha_{pp}(\\Delta^{\\mathrm{new}}-\\Delta)$"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/rhfb.py",
+            "src/finite_nucleus/solvers/solver_controls.py",
+            "src/finite_nucleus/solvers/scf_mixing.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "O",
+          "title": "正规基与平均配对隙",
+          "lines": [
+            "同时对角化正规、异常密度",
+            "保留有符号配对振幅"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/rhfb.py"
+          ]
+        },
+        {
+          "id": "P",
+          "title": "半径与 HFB 质心修正",
+          "lines": [
+            "$E_{\\mathrm{CM}}=-\\frac{(\\hbar c)^2\\langle P^2\\rangle}{2MA}$",
+            "后处理，不回馈自洽场"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/rhfb.py",
+            "src/finite_nucleus/observables/hfb_cm.py"
+          ]
+        },
+        {
+          "id": "Q",
+          "title": "平稳与数值诊断",
+          "lines": [
+            "粒子数、幂等、交换子",
+            "海态耦合、正规基误差"
+          ],
+          "kind": "process",
+          "sources": [
+            "src/finite_nucleus/solvers/rhfb.py",
+            "src/finite_nucleus/pairing/dirac_bogoliubov.py",
+            "src/finite_nucleus/pairing/bogoliubov.py"
+          ]
+        }
+      ],
+      [
+        {
+          "id": "R",
+          "title": "保存结果与状态",
+          "lines": [
+            "result / history / status / resolved_config",
+            "按设置保存 profiles 与 state"
+          ],
+          "kind": "output",
+          "sources": [
+            "src/finite_nucleus/config/runtime.py",
+            "src/finite_nucleus/solvers/solver_controls.py",
+            "src/finite_nucleus/solvers/rhfb.py"
+          ]
+        }
+      ]
+    ],
+    "edges": [
+      {
+        "source": "A",
+        "target": "B",
+        "condition": ""
+      },
+      {
+        "source": "A",
+        "target": "C",
+        "condition": ""
+      },
+      {
+        "source": "A",
+        "target": "D",
+        "condition": ""
+      },
+      {
+        "source": "B",
+        "target": "E",
+        "condition": ""
+      },
+      {
+        "source": "C",
+        "target": "E",
+        "condition": ""
+      },
+      {
+        "source": "D",
+        "target": "E",
+        "condition": ""
+      },
+      {
+        "source": "B",
+        "target": "F",
+        "condition": ""
+      },
+      {
+        "source": "E",
+        "target": "G",
+        "condition": ""
+      },
+      {
+        "source": "F",
+        "target": "G",
+        "condition": ""
+      },
+      {
+        "source": "G",
+        "target": "H",
+        "condition": ""
+      },
+      {
+        "source": "H",
+        "target": "I",
+        "condition": ""
+      },
+      {
+        "source": "H",
+        "target": "J",
+        "condition": ""
+      },
+      {
+        "source": "I",
+        "target": "K",
+        "condition": ""
+      },
+      {
+        "source": "I",
+        "target": "L",
+        "condition": ""
+      },
+      {
+        "source": "J",
+        "target": "K",
+        "condition": ""
+      },
+      {
+        "source": "J",
+        "target": "L",
+        "condition": ""
+      },
+      {
+        "source": "K",
+        "target": "M",
+        "condition": ""
+      },
+      {
+        "source": "L",
+        "target": "M",
+        "condition": ""
+      },
+      {
+        "source": "M",
+        "target": "N",
+        "condition": "否"
+      },
+      {
+        "source": "N",
+        "target": "G",
+        "condition": "下一轮"
+      },
+      {
+        "source": "M",
+        "target": "O",
+        "condition": "是"
+      },
+      {
+        "source": "O",
+        "target": "R",
+        "condition": ""
+      },
+      {
+        "source": "M",
+        "target": "P",
+        "condition": "是"
+      },
+      {
+        "source": "P",
+        "target": "R",
+        "condition": ""
+      },
+      {
+        "source": "M",
+        "target": "Q",
+        "condition": "是"
+      },
+      {
+        "source": "Q",
+        "target": "R",
+        "condition": ""
+      }
+    ]
+  }
+]

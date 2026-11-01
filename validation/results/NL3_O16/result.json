@@ -1,0 +1,166 @@
+{
+  "nucleus": {
+    "Z": 8,
+    "N": 8,
+    "A": 16
+  },
+  "parameter_set": "NL3",
+  "mode": "rh",
+  "converged": true,
+  "iterations": 18,
+  "field_residual_mev": 4.45918951186286e-06,
+  "energy_no_cm": -116.54622136968283,
+  "energy_cm_oscillator": -12.203145587005535,
+  "energy_with_oscillator_cm": -128.74936695668836,
+  "energy_cm_microscopic": -10.32941412056241,
+  "energy_with_microscopic_cm": -126.87563549024523,
+  "energy_with_long2006_componentwise_cm": -127.06959267390938,
+  "neutron_rms_radius": 2.5787979801309375,
+  "proton_rms_radius": 2.605645127885734,
+  "charge_rms_radius_simple": 2.725690102061249,
+  "charge_rms_radius": 2.670461257834284,
+  "neutron_rms_radius_intrinsic": 2.5232288304856882,
+  "proton_rms_radius_intrinsic": 2.547815403359095,
+  "center_of_mass": {
+    "energy_cm_mev": -10.32941412056241,
+    "energy_cm_long2006_componentwise_mev": -10.523371304226554,
+    "proton_r2_correction": -0.29802320288079504,
+    "neutron_r2_correction": -0.2835152913332298,
+    "total_momentum_squared_inv_fm2": 7.971101138460508,
+    "total_position_squared_fm2": 74.43692725939518,
+    "center_position_squared_fm2": 0.2907692471070124,
+    "p_direct_fm_minus2": 12.261618275502116,
+    "p_exchange_fm_minus2": 4.2905171370416095,
+    "momentum_exchange_long2006_componentwise_inv_fm2": 4.140842401430014,
+    "total_momentum_squared_long2006_componentwise_inv_fm2": 8.120775874072102,
+    "momentum_exchange_upper_lower_interference_inv_fm2": 0.14967473561159572,
+    "r_direct_fm2": 107.51668443841649,
+    "r_exchange_fm2": 33.079757179021314,
+    "p_species_fm_minus2": [
+      4.030345240996441,
+      3.940755897464067
+    ],
+    "r_species_fm2": [
+      36.7542104601755,
+      37.682716799219676
+    ]
+  },
+  "particle_numbers": {
+    "n": 7.999999999999997,
+    "p": 7.999999999999997
+  },
+  "direct_energies": {
+    "sigma": -1859.9887335247465,
+    "omega": 1553.3147126522083,
+    "rho": 0.013370212636360611,
+    "coulomb": 16.939146385185275,
+    "sigma_nonlinear": -37.452192301087926,
+    "omega_nonlinear": 0.0,
+    "omega_rho_mixed": 0.0
+  },
+  "exchange_energies": {
+    "sigma": 0.0,
+    "omega": 0.0,
+    "rho": 0.0,
+    "coulomb": 0.0
+  },
+  "occupied_levels": [
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "energy_minus_mass": -41.32035001411418
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "energy_minus_mass": -21.742677941779448
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "energy_minus_mass": -15.26508698325506
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "energy_minus_mass": -37.14937576683417
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "energy_minus_mass": -17.86243221186453
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "energy_minus_mass": -11.462734966602284
+    }
+  ],
+  "settings": {
+    "parameter_set": "NL3",
+    "shells": 12,
+    "kappa_max": 3,
+    "spacing": 0.1,
+    "radius": 16.0,
+    "oscillator_length": 1.5964245927367116,
+    "radial_cusp_correction": true,
+    "mixing": 0.25,
+    "tolerance": 1e-05,
+    "backend": "fortran",
+    "fock_scale": 0.0,
+    "isovector_fock_scale": 1.0,
+    "pion_vertex_scale": 1.0,
+    "rho_tensor_vertex_scale": 1.0,
+    "delta_extension": {
+      "mass_mev": 980.0,
+      "coupling": 0.0,
+      "label": "delta-constant-v1",
+      "vertex_convention": "-g_delta psi_bar tau_3 delta psi; tau_3(p)=+1",
+      "density_dependence": "constant"
+    },
+    "derivative_cusp_correction": true,
+    "derivative_channel_details": {
+      "residual_mev": 3.552713678800501e-14,
+      "field_solver": "analytic-Jacobian Yukawa equations",
+      "kappa_sigma_mev": 3.8599,
+      "lambda_sigma": -0.015905,
+      "zeta_omega": 0.0,
+      "lambda_omega_rho": 0.0
+    },
+    "fock_acceleration": "auto",
+    "scf": "anderson",
+    "scf_statistics": {
+      "updates": 17,
+      "anderson": 15,
+      "bounded": 9,
+      "linear": 2,
+      "fallbacks": 0,
+      "rejected": 0,
+      "history_pruned": 0,
+      "external_restarts": 0
+    },
+    "threads": 1,
+    "fock_outer_workers": 1,
+    "fock_inner_threads": 1,
+    "timings_seconds": {
+      "setup": 0.04676114395260811,
+      "iterations": 1.7739077508449554,
+      "total": 2.1232071397826076
+    }
+  },
+  "validation_status": "Spherical DDRHF; derivative channels include contact counterterms and rearrangement; finite-basis checks required",
+  "variational_check": {
+    "analytic_derivative_mev": -187.1961799228431,
+    "numerical_derivative_mev": -187.19617992246637,
+    "error_mev": -3.767297585000051e-10,
+    "passed": true
+  },
+  "parameter_overrides": {},
+  "stability_status": "Stationary SCF solution; no collective minimum/global-ground-state certification"
+}

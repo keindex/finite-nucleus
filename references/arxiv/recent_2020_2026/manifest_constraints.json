@@ -1,0 +1,123 @@
+[
+  {
+    "id": "2204.05159v3",
+    "title": "The optimized point-coupling interaction for the relativistic energy density functional of Hartree-Bogoliubov approach quantifying the nuclear bulk properties",
+    "authors": [
+      "Zi Xin Liu",
+      "Yi Hua Lam",
+      "Ning Lu",
+      "Peter Ring"
+    ],
+    "published": "2022-04-11T14:46:17Z",
+    "updated": "2023-05-08T12:27:20Z",
+    "abstract": "We propose a newly optimized nonlinear point-coupling parameterized interaction, PC-L3R, for the relativistic Hartree-Bogoliubov framework with a further optimized separable pairing force by fitting to observables, i.e., the binding energies of 91 spherical nuclei, charge radii of 63 nuclei, and 12 sets of mean pairing gaps consisting of 54 nuclei in total. The separable pairing force strengths of proton and neutron are optimized together with the point-coupling constants, and are justified in satisfactory reproducing the empirical pairing gaps. The comparison of experimental binding energies compiled in AME2020 for 91 nuclei with the ones generated from the present and other commonly used point-coupling interactions indicates that the implementation of PC-L3R in relativistic Hartree-Bogoliubov yields the lowest root-mean-square deviation. The charge radii satisfactory agree with experiment. Meanwhile, PC-L3R is capable of estimating the saturation properties of the symmetric nuclear matter and of appropriately predicting the isospin and mass dependence of binding energy. The experimental odd-even staggering of single nucleon separation energies is well reproduced. The comparison of the estimated binding energies for 7,373 nuclei based on the PC-L3R and other point-coupling interactions is also presented.",
+    "doi": "10.1016/j.physletb.2023.137946",
+    "journal_ref": "Physics Letters B 842 (2023) 137946",
+    "url": "https://arxiv.org/abs/2204.05159v3",
+    "pdf_url": "https://arxiv.org/pdf/2204.05159v3",
+    "file": "references/arxiv/recent_2020_2026/2204.05159v3.pdf",
+    "pages": 16,
+    "bytes": 1561018,
+    "sha256": "f915abc4d2bd0459fc793367b739867de92c4c76412beaf4b33526fa7ea99735"
+  },
+  {
+    "id": "2301.09692v1",
+    "title": "Bayesian refinement of covariant energy density functionals",
+    "authors": [
+      "Marc Salinas",
+      "J. Piekarewicz"
+    ],
+    "published": "2023-01-23T19:44:50Z",
+    "updated": "2023-01-23T19:44:50Z",
+    "abstract": "The last five years have seen remarkable progress in our quest to determine the equation of state of neutron rich matter. Recent advances across the theoretical, experimental, and observational landscape have been incorporated in a Bayesian framework to refine existing covariant energy density functionals previously calibrated by the properties of finite nuclei. In particular, constraints on the maximum neutron star mass from pulsar timing, on stellar radii from the NICER mission, on tidal deformabilities from the LIGO-Virgo collaboration, and on the dynamics of pure neutron matter as predicted from chiral effective field theories, have resulted in significant refinements to the models, particularly to those predicting a stiff symmetry energy. Still, even after these improvements, we find challenging to reproduce simultaneously the neutron skin thickness of both ${}^{208}$Pb and ${}^{48}$Ca recently reported by the PREX/CREX collaboration.",
+    "doi": "10.1103/PhysRevC.107.045802",
+    "journal_ref": "",
+    "url": "https://arxiv.org/abs/2301.09692v1",
+    "pdf_url": "https://arxiv.org/pdf/2301.09692v1",
+    "file": "references/arxiv/recent_2020_2026/2301.09692v1.pdf",
+    "pages": 16,
+    "bytes": 1253913,
+    "sha256": "11852d8a08f4e388f0e59916d1fbf9101e203ff763c392a5629a6f9d1db912e7"
+  },
+  {
+    "id": "2303.04987v1",
+    "title": "Unified mechanism behind the even-parity ground state and neutron halo of $^{11}$Be",
+    "authors": [
+      "Jing Geng",
+      "Yi Fei Niu",
+      "Wen Hui Long"
+    ],
+    "published": "2023-03-09T02:07:30Z",
+    "updated": "2023-03-09T02:07:30Z",
+    "abstract": "Using the axially deformed relativistic Hartree-Fock-Bogoliubov (D-RHFB) model, we explore the mechanism behind the parity inversion and halo occurrence in $^{11}$Be, which are well reproduced by the RHF Lagrangian PKA1. It is illustrated that evidently enhanced deformation effects by the $π$-pseudo-vector and $ρ$-tensor couplings in PKA1 are crucial for correctly describing both even-parity ground state (GS) and neutron halo of $^{11}$Be. Coupling with the deformation, the intrude $1d_{5/2}$ component largely enhances the couplings between the even-parity orbit $1/2_2^+$ and the nuclear core to promise the even-parity GS, whereas the $2s_{1/2}$ component therein dominates the halo formation in $^{11}$Be. Moreover, the deformed halo in $^{11}$Be is found to be stabilized by the attractive inherent correlations between the $1d_{5/2}$ and $2s_{1/2}$ components of the halo orbit $1/2_2^+$, instead of pairing correlations, which paves a new way to understand the halo pictures in deformed unstable nuclei.",
+    "doi": "10.1088/1674-1137/acb7cd",
+    "journal_ref": "Published in Chinese Physics C, Vol. 47, (2023) 044102",
+    "url": "https://arxiv.org/abs/2303.04987v1",
+    "pdf_url": "https://arxiv.org/pdf/2303.04987v1",
+    "file": "references/arxiv/recent_2020_2026/2303.04987v1.pdf",
+    "pages": 9,
+    "bytes": 4706052,
+    "sha256": "c0e2e7b794f73633bacc02f055e64e72442643a550526239d6f3d8bbec8a9777"
+  },
+  {
+    "id": "2408.00425v2",
+    "title": "Improving relativistic energy density functionals with tensor couplings",
+    "authors": [
+      "Stefan Typel",
+      "Shalom Shlomo"
+    ],
+    "published": "2024-08-01T09:56:00Z",
+    "updated": "2024-10-28T09:27:39Z",
+    "abstract": "Energy density functionals (EDFs) have been used extensively with great success to calculate properties of nuclei and to predict the equation of state (EOS) of dense nuclear matter. Besides non-relativistic EDFs, mostly of the Skyrme or Gogny type, relativistic EDFs of different types are in widespread use. In these latter approaches, the effective in-medium interaction is described by an exchange of mesons between nucleons. In most cases, only minimal meson-nucleon couplings are considered. The effects of additional tensor couplings were rarely investigated. In this work, a new relativistic EDF with tensor couplings and density dependent minimal meson-nucleon couplings will be presented. The parameters of the model are determined using a carefully selected set of experimental data with realistic uncertainties that are determined self-consistently. Predictions for various nuclear observables, the nuclear matter equation of state, and properties of neutron stars are discussed.",
+    "doi": "",
+    "journal_ref": "",
+    "url": "https://arxiv.org/abs/2408.00425v2",
+    "pdf_url": "https://arxiv.org/pdf/2408.00425v2",
+    "file": "references/arxiv/recent_2020_2026/2408.00425v2.pdf",
+    "pages": 48,
+    "bytes": 829272,
+    "sha256": "ff04b88580c1a06375bf92bb3163235ecdbbc2cb1493478242bcbbcad9b39d6b"
+  },
+  {
+    "id": "2209.13039v1",
+    "title": "Bayes goes fast: Uncertainty Quantification for a Covariant Energy Density Functional emulated by the Reduced Basis Method",
+    "authors": [
+      "Pablo Giuliani",
+      "Kyle Godbey",
+      "Edgard Bonilla",
+      "Frederi Viens",
+      "Jorge Piekarewicz"
+    ],
+    "published": "2022-09-26T21:45:54Z",
+    "updated": "2022-09-26T21:45:54Z",
+    "abstract": "A covariant energy density functional is calibrated using a principled Bayesian statistical framework informed by experimental binding energies and charge radii of several magic and semi-magic nuclei. The Bayesian sampling required for the calibration is enabled by the emulation of the high-fidelity model through the implementation of a reduced basis method (RBM) - a set of dimensionality reduction techniques that can speed up demanding calculations involving partial differential equations by several orders of magnitude. The RBM emulator we build - using only 100 evaluations of the high-fidelity model - is able to accurately reproduce the model calculations in tens of milliseconds on a personal computer, an increase in speed of nearly a factor of 3,300 when compared to the original solver. Besides the analysis of the posterior distribution of parameters, we present predictions with properly estimated uncertainties for observables not included in the fit, specifically the neutron skin thickness of 208Pb and 48Ca, as reported by PREX and CREX collaborations. The straightforward implementation and outstanding performance of the RBM makes it an ideal tool for assisting the nuclear theory community in providing reliable estimates with properly quantified uncertainties of physical observables. Such uncertainty quantification tools will become essential given the expected abundance of data from the recently inaugurated and future experimental and observational facilities.",
+    "doi": "",
+    "journal_ref": "",
+    "url": "https://arxiv.org/abs/2209.13039v1",
+    "pdf_url": "https://arxiv.org/pdf/2209.13039v1",
+    "file": "references/arxiv/recent_2020_2026/2209.13039v1.pdf",
+    "pages": 23,
+    "bytes": 4244050,
+    "sha256": "d0cbd9c058c7f9be473f1c54b26d045c4f9da65821fe53759f1e37de4f58a433"
+  },
+  {
+    "id": "2503.07405v1",
+    "title": "Role of the isovector spin-orbit potential in mitigating the CREX-PREX dilemma",
+    "authors": [
+      "Athul Kunjipurayil",
+      "Marc Salinas",
+      "J. Piekarewicz"
+    ],
+    "published": "2025-03-10T14:56:00Z",
+    "updated": "2025-03-10T14:56:00Z",
+    "abstract": "Pioneering electroweak measurements of the neutron skin thickness in lead-208 and calcium-48 are challenging our understanding of nuclear dynamics. Many theoretical models suggest that the slope of the symmetry energy controls the development of a neutron skin in neutron-rich nuclei. This led to the expectation that if lead-208 exhibits a large neutron skin, calcium-48 should as well. Given that the PREX collaboration reported a relatively thick neutron skin in lead, we anticipated that calcium would also have a significant neutron skin. Instead, the CREX collaboration reported a thin neutron skin in calcium. Although many suggestions have been proposed, the ``CREX-PREX dilemma\" remains unsolved. Recently, an intriguing scenario has emerged, suggesting that an enhanced isovector spin-orbit interaction could simultaneously account for both results. Following this approach, we performed relativistic mean-field calculations with an increased isovector spin-orbit potential. Our findings indicate that while this modification significantly affects the structure of calcium-48, it has only a marginal impact on lead-208, thereby bringing the results into better agreement with experiment. However, the strong enhancement required to mitigate the CREX-PREX dilemma destroys the agreement with a successful spin-orbit phenomenology, primarily by modifying the well-known ordering of spin-orbit partners.",
+    "doi": "",
+    "journal_ref": "",
+    "url": "https://arxiv.org/abs/2503.07405v1",
+    "pdf_url": "https://arxiv.org/pdf/2503.07405v1",
+    "file": "references/arxiv/recent_2020_2026/2503.07405v1.pdf",
+    "pages": 10,
+    "bytes": 573565,
+    "sha256": "de97c0f932f0ccb2ff5f5b624ffdb7fcaf9b543cd3c92057f64d3d3a3c365de6"
+  }
+]

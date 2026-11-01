@@ -1,0 +1,72 @@
+[
+  {
+    "case": "DD-ME1_O16",
+    "energy_mev": -127.584,
+    "radius_fm": 2.73,
+    "energy_field": "energy_with_microscopic_cm",
+    "proton_size_fm2": 0.64
+  },
+  {
+    "case": "DD-ME1_Ca48",
+    "energy_mev": -414.288,
+    "radius_fm": 3.482,
+    "energy_field": "energy_with_microscopic_cm",
+    "proton_size_fm2": 0.64
+  },
+  {
+    "case": "DD-LZ1_O16",
+    "energy_mev": -128.21,
+    "radius_fm": 2.752,
+    "energy_field": "energy_with_microscopic_cm",
+    "proton_size_fm2": 0.64
+  },
+  {
+    "case": "DD-LZ1_Ca48",
+    "energy_mev": -415.14,
+    "radius_fm": 3.466,
+    "energy_field": "energy_with_microscopic_cm",
+    "proton_size_fm2": 0.64
+  },
+  {
+    "case": "FSUGOLD_O16",
+    "energy_mev": -127.68,
+    "radius_fm": 2.71,
+    "energy_field": "energy_with_oscillator_cm",
+    "proton_size_fm2": 0.77141089
+  },
+  {
+    "case": "FSUGOLD_Ca48",
+    "energy_mev": -411.84000000000003,
+    "radius_fm": 3.48,
+    "energy_field": "energy_with_oscillator_cm",
+    "proton_size_fm2": 0.77141089
+  },
+  {
+    "case": "FSUGOLD2_O16",
+    "energy_mev": -128.0,
+    "radius_fm": 2.73,
+    "energy_field": "energy_with_oscillator_cm",
+    "proton_size_fm2": 0.77141089
+  },
+  {
+    "case": "FSUGOLD2_Ca48",
+    "energy_mev": -414.24,
+    "radius_fm": 3.47,
+    "energy_field": "energy_with_oscillator_cm",
+    "proton_size_fm2": 0.77141089
+  },
+  {
+    "case": "NL3_O16",
+    "energy_mev": -128.96,
+    "radius_fm": 2.75,
+    "energy_field": "energy_with_oscillator_cm",
+    "proton_size_fm2": 0.77141089
+  },
+  {
+    "case": "NL3_Ca48",
+    "energy_mev": -415.68,
+    "radius_fm": 3.49,
+    "energy_field": "energy_with_oscillator_cm",
+    "proton_size_fm2": 0.77141089
+  }
+]

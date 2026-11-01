@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "calculation": "rh",
+  "solver": {
+    "z": 8,
+    "n": 8,
+    "parameter_set": "FSUGOLD",
+    "shells": 12,
+    "kappa_max": 3,
+    "spacing": 0.1,
+    "radius": 16.0,
+    "backend": "python",
+    "threads": 1,
+    "fock_outer_workers": 1,
+    "scf": "anderson",
+    "mixing": 0.25,
+    "tolerance": 1e-05,
+    "max_iterations": 350,
+    "check_variation": true
+  },
+  "output": {
+    "directory": "output/FSUGOLD_O16"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "python": "/usr/bin/python3",
+  "dependencies": "python_deps",
+  "native": "fortran/build/librhf_native.so",
+  "old_campaign_required": false
+}

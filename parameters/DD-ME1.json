@@ -1,0 +1,30 @@
+{
+  "name": "DD-ME1",
+  "source": "https://arxiv.org/abs/nucl-th/0205009",
+  "mode": "rh/rhb",
+  "parameters": {
+    "name": "DD-ME1",
+    "rho0": 0.152,
+    "M": 939.0,
+    "m_sigma": 549.5255,
+    "m_omega": 783.0,
+    "m_rho": 763.0,
+    "m_pi": 138.0,
+    "g_sigma": 10.4434,
+    "g_omega": 12.8939,
+    "g_rho": 6.2789001628130885,
+    "f_pi": 0.0,
+    "a_sigma": 1.3854,
+    "b_sigma": 0.9781,
+    "c_sigma": 1.5342,
+    "d_sigma": 0.4661,
+    "a_omega": 1.3879,
+    "b_omega": 0.8525,
+    "c_omega": 1.3566,
+    "d_omega": 0.4957,
+    "a_rho": 0.5008,
+    "a_pi": 0.0,
+    "kappa_rho": 0.0,
+    "a_rho_tensor": 0.0
+  }
+}

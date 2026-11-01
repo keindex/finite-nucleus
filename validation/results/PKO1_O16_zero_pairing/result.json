@@ -1,0 +1,355 @@
+{
+  "nucleus": {
+    "Z": 8,
+    "N": 8,
+    "A": 16
+  },
+  "parameter_set": "PKO1",
+  "mode": "rhfb",
+  "converged": true,
+  "iterations": 16,
+  "field_residual_mev": 6.678763043055369e-06,
+  "pairing_residual_mev": 0.0,
+  "particle_numbers": {
+    "n": 8.0,
+    "p": 7.999999999999999
+  },
+  "chemical_potentials_mev": {
+    "n": -9.904900079583314,
+    "p": -6.616744543815031
+  },
+  "energy_no_cm": -117.78176031581097,
+  "energy_particle_hole": -117.78176031581097,
+  "pairing_energies": {
+    "n": -0.0,
+    "p": -0.0
+  },
+  "average_pairing_gaps_mev": {
+    "n": 0.0,
+    "p": 0.0
+  },
+  "energy_cm_microscopic": -10.379857636787028,
+  "energy_with_microscopic_cm": -128.161617952598,
+  "neutron_rms_radius": 2.587030867375056,
+  "proton_rms_radius": 2.610726411425962,
+  "charge_rms_radius": 2.6760369331180525,
+  "center_of_mass": {
+    "energy_cm_mev": -10.379857636787028,
+    "energy_cm_long2006_componentwise_mev": -10.565952253531186,
+    "proton_r2_correction": -0.2947187279052078,
+    "neutron_r2_correction": -0.2830805526732646,
+    "total_momentum_squared_inv_fm2": 8.009174835680305,
+    "total_position_squared_fm2": 73.95830791404447,
+    "center_position_squared_fm2": 0.2888996402892362,
+    "p_direct_fm_minus2": 12.186432034492231,
+    "p_exchange_fm_minus2": 4.177257198811924,
+    "momentum_exchange_long2006_componentwise_inv_fm2": 4.033665217723421,
+    "total_momentum_squared_long2006_componentwise_inv_fm2": 8.15276681676881,
+    "momentum_exchange_upper_lower_interference_inv_fm2": 0.14359198108850446,
+    "r_direct_fm2": 108.06896883254734,
+    "r_exchange_fm2": 34.11066091850289,
+    "p_species_fm_minus2": [
+      4.040978475710878,
+      3.9681963599694283
+    ],
+    "r_species_fm2": [
+      36.60673234960005,
+      37.35157556444441
+    ],
+    "p_normal_exchange_inv_fm2": 4.177257198811924,
+    "p_pairing_contraction_inv_fm2": 0.0,
+    "r_normal_exchange_fm2": 34.11066091850289,
+    "r_pairing_contraction_fm2": 0.0,
+    "average_neutron_number": 8.0,
+    "average_proton_number": 7.999999999999999,
+    "average_mass_number": 16.0,
+    "denominator_mass_number": 16.0,
+    "particle_number_variance": 6.661338147750937e-16,
+    "canonical_purity_defect": 3.3306690738754686e-16,
+    "is_ensemble": false,
+    "approximation": "HFB correction after variation with average-particle-number denominators",
+    "pair_amplitude_convention": "signed real canonical kappa with physical time-reversed partner"
+  },
+  "direct_energies": {
+    "sigma": -1551.4824036051048,
+    "omega": 1143.6788026518843,
+    "rho": 0.0034011247941398083,
+    "coulomb": 16.921430608607942,
+    "pi": 0.0
+  },
+  "exchange_energies": {
+    "sigma": 356.00683163892074,
+    "omega": -238.67813339455117,
+    "rho": -36.71624412479366,
+    "coulomb": -2.968576881244326,
+    "pi": -14.102286596708442
+  },
+  "canonical_levels": [
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 1.0,
+      "pair_amplitude": 0.0,
+      "energy_minus_mass_mev": -20.99545151354755,
+      "gap_mev": 0.0
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 1.0,
+      "pair_amplitude": 0.0,
+      "energy_minus_mass_mev": -38.0905100431321,
+      "gap_mev": 0.0
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 1.0,
+      "pair_amplitude": 0.0,
+      "energy_minus_mass_mev": -14.56450616611312,
+      "gap_mev": 0.0
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 1.0,
+      "pair_amplitude": 0.0,
+      "energy_minus_mass_mev": -17.728766003372016,
+      "gap_mev": 0.0
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 0.9999999999999997,
+      "pair_amplitude": 0.0,
+      "energy_minus_mass_mev": -34.78461805077177,
+      "gap_mev": 0.0
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 1.0,
+      "pair_amplitude": 0.0,
+      "energy_minus_mass_mev": -11.36695113205235,
+      "gap_mev": 0.0
+    }
+  ],
+  "quasiparticle_energies_mev": {
+    "n": {
+      "-3": [
+        4.659606086529919,
+        20.405519028062685,
+        37.69778783142813,
+        64.14943574408669,
+        99.00266381387263,
+        154.0780799729319
+      ],
+      "-2": [
+        11.090551433964436,
+        15.254126283333164,
+        29.725564971288847,
+        54.952628508972424,
+        88.71868744800244,
+        142.03282575510744
+      ],
+      "-1": [
+        7.4346960538817655,
+        20.054886116205893,
+        28.185609963548615,
+        39.42647103908368,
+        66.54718609433765,
+        102.10420648474238,
+        157.1586220861399
+      ],
+      "1": [
+        4.659606086529919,
+        16.22325855679189,
+        31.280965590181324,
+        55.918926729667106,
+        90.26296591911343,
+        142.66756293813637
+      ],
+      "2": [
+        11.499103519518798,
+        22.527361049102552,
+        41.28449195361475,
+        67.3593491332812,
+        102.90444186033429,
+        157.25383149146444
+      ],
+      "3": [
+        20.989579969667744,
+        33.717201770757825,
+        57.59413366442989,
+        91.10568867963833,
+        143.3099325812262
+      ]
+    },
+    "p": {
+      "-3": [
+        4.750206588237631,
+        19.275020780806386,
+        36.99448983240781,
+        63.64293329148178,
+        98.80811530650743,
+        154.61757346164117
+      ],
+      "-2": [
+        11.112021459557042,
+        14.38771831510735,
+        29.078209453884426,
+        54.473528093947166,
+        88.57791482813494,
+        142.61602824085352
+      ],
+      "-1": [
+        7.159981327609955,
+        19.10602042193358,
+        28.167873506956482,
+        38.80352011782051,
+        66.13981363399283,
+        102.02955922455838,
+        157.789719749732
+      ],
+      "1": [
+        4.750206588237631,
+        15.308111081399758,
+        30.677174855683205,
+        55.47893114172598,
+        90.15706450625942,
+        143.25316694753454
+      ],
+      "2": [
+        11.204147207807722,
+        21.547883849929605,
+        40.62378756706801,
+        66.90996566235626,
+        102.78064073996822,
+        157.80891525968724
+      ],
+      "3": [
+        20.07920565206031,
+        33.06984087358995,
+        57.05475326989816,
+        90.90464594817806,
+        143.76681805740031
+      ]
+    }
+  },
+  "diagnostics": {
+    "canonical_offdiagonal_error": 1.0391650017129731e-16,
+    "no_sea": "full",
+    "gap_weighting": "signed uv over canonical states with expectation of h_D > 0",
+    "n": {
+      "number_error": 0.0,
+      "idempotency_error": 2.220446049250313e-16,
+      "commutator_error_mev": 4.569677969357144e-13,
+      "particle_hole_symmetry_error_mev": 0.0,
+      "mode": "zero_pairing_no_sea_hartree_fock",
+      "virtual_sea_particle_number": 8.071426060821545e-32,
+      "dirac_spectral_gap_mev": 1063.7431608552254,
+      "canonical_normalization_error": 9.717569245518197e-14,
+      "canonical_pair_symmetry_error": 0.0,
+      "chemical_potential_evaluations": 0,
+      "normal_h_commutator_mev": 4.689582056016661e-13,
+      "particle_number_variance": -7.893664585132896e-16,
+      "gap_signed_uv_denominator": 0.0,
+      "full_fresh_hfb_commutator_mev": 2.481275146237749e-06,
+      "sea_physical_pairing_coupling_frobenius_mev": 0.0
+    },
+    "p": {
+      "number_error": 0.0,
+      "idempotency_error": 2.8796409701215e-16,
+      "commutator_error_mev": 3.7569947153315297e-13,
+      "particle_hole_symmetry_error_mev": 0.0,
+      "mode": "zero_pairing_no_sea_hartree_fock",
+      "virtual_sea_particle_number": 4.635383476985144e-32,
+      "dirac_spectral_gap_mev": 1061.7729732612333,
+      "canonical_normalization_error": 7.227551890309769e-14,
+      "canonical_pair_symmetry_error": 0.0,
+      "chemical_potential_evaluations": 0,
+      "normal_h_commutator_mev": 3.410605131648481e-13,
+      "particle_number_variance": -3.3864782000226264e-16,
+      "gap_signed_uv_denominator": 0.0,
+      "full_fresh_hfb_commutator_mev": 1.9795052708104777e-06,
+      "sea_physical_pairing_coupling_frobenius_mev": 0.0
+    }
+  },
+  "settings": {
+    "parameter_set": "PKO1",
+    "shells": 12,
+    "kappa_max": 3,
+    "spacing": 0.1,
+    "radius": 16.0,
+    "oscillator_length": 1.5965096061613124,
+    "radial_cusp_correction": true,
+    "pairing_force": "Gogny D1S finite-range J=0",
+    "pairing_strength": 0.0,
+    "pairing_components": "long2010_radial",
+    "pairing_spin": "full",
+    "pairing_seed_mev": 2.0,
+    "mixing": 0.3,
+    "pairing_mixing": 0.45,
+    "tolerance": 1e-05,
+    "backend": "fortran",
+    "threads": 1,
+    "fock_outer_workers": 1,
+    "fock_inner_threads": 1,
+    "no_sea": "full",
+    "fock_scale": 1.0,
+    "isovector_fock_scale": 1.0,
+    "pion_vertex_scale": 1.0,
+    "rho_tensor_vertex_scale": 1.0,
+    "delta_extension": {
+      "mass_mev": 980.0,
+      "coupling": 0.0,
+      "label": "delta-constant-v1",
+      "vertex_convention": "-g_delta psi_bar tau_3 delta psi; tau_3(p)=+1",
+      "density_dependence": "constant"
+    },
+    "derivative_cusp_correction": true,
+    "derivative_channel_details": {
+      "exchange_bare": {
+        "pi": 22.785676980300025
+      },
+      "exchange_contact": {
+        "pi": -36.88796357700846
+      },
+      "direct_bare": {
+        "pi": 0.0
+      },
+      "direct_contact": {
+        "pi": 0.0
+      }
+    },
+    "fock_acceleration": "auto",
+    "scf": "anderson",
+    "scf_statistics": {
+      "updates": 15,
+      "anderson": 13,
+      "bounded": 4,
+      "linear": 2,
+      "fallbacks": 0,
+      "rejected": 0,
+      "history_pruned": 0,
+      "external_restarts": 0
+    },
+    "timings_seconds": {
+      "bogoliubov": 0.07994947675615549,
+      "particle_hole": 0.2879624981433153,
+      "pairing": 0.1395825371146202,
+      "setup": 1.182195478118956,
+      "iterations": 0.5249698609113693,
+      "total": 1.7258104691281915
+    }
+  },
+  "validation_status": "Self-consistent RHFB + Gogny D1S finite-range J=0 in a Dirac HO basis; validation applies only to explicitly benchmarked model, basis and no-sea choices",
+  "parameter_overrides": {},
+  "stability_status": "Stationary SCF solution; no collective minimum/global-ground-state certification"
+}

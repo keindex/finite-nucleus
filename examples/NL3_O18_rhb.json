@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "calculation": "rhb",
+  "solver": {
+    "z": 8,
+    "n": 10,
+    "parameter_set": "NL3",
+    "shells": 12,
+    "kappa_max": 4,
+    "spacing": 0.1,
+    "radius": 16.0,
+    "backend": "python",
+    "threads": 1,
+    "tolerance": 1e-05,
+    "max_iterations": 400,
+    "pairing_force": "gogny_d1s",
+    "pairing_strength": 1.0,
+    "pairing_seed": 2.0,
+    "no_sea": "full"
+  },
+  "output": {
+    "directory": "output/NL3_O18_rhb"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "gfortran",
+    "-shared",
+    "-fopenmp",
+    "-fimplicit-none",
+    "-ffree-line-length-none",
+    "-ffp-contract=off",
+    "-O3",
+    "-fPIC",
+    "-mavx2",
+    "-J/data4/yuetg/rhf_production_20260928/fortran/build",
+    "/data4/yuetg/rhf_production_20260928/fortran/fock_native.f90",
+    "/data4/yuetg/rhf_production_20260928/fortran/fock_lowrank.f90",
+    "-o",
+    "/data4/yuetg/rhf_production_20260928/fortran/build/librhf_native.so",
+    "-L/data4/yuetg/rhf_production_20260928/fortran/deps",
+    "-Wl,-rpath,$ORIGIN/../deps",
+    "-lopenblas"
+  ],
+  "platform": "Linux-6.8.0-124-generic-x86_64-with-glibc2.35",
+  "avx2": true,
+  "compiler": "GNU Fortran (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0"
+}

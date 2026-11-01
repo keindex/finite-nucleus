@@ -1,0 +1,1967 @@
+{
+  "nucleus": {
+    "Z": 8,
+    "N": 10,
+    "A": 18
+  },
+  "parameter_set": "PKO1",
+  "mode": "rhfb",
+  "converged": true,
+  "iterations": 24,
+  "field_residual_mev": 7.38625845997376e-06,
+  "pairing_residual_mev": 3.166810409370032e-07,
+  "particle_numbers": {
+    "n": 10.000000000000382,
+    "p": 7.999999999999999
+  },
+  "chemical_potentials_mev": {
+    "n": -6.501197160658563,
+    "p": -10.529547128159022
+  },
+  "energy_no_cm": -131.77845535852953,
+  "energy_particle_hole": -126.4957434464668,
+  "pairing_energies": {
+    "n": -5.282711912062462,
+    "p": -2.588608077247277e-13
+  },
+  "average_pairing_gaps_mev": {
+    "n": 1.9500118091619516,
+    "p": -4.935220528194614e-07
+  },
+  "energy_cm_microscopic": -9.823686304555887,
+  "energy_with_microscopic_cm": -141.6021416630854,
+  "neutron_rms_radius": 2.761637446501328,
+  "proton_rms_radius": 2.6048791968031706,
+  "charge_rms_radius": 2.6816085796567957,
+  "center_of_mass": {
+    "energy_cm_mev": -9.823686304555887,
+    "energy_cm_long2006_componentwise_mev": -10.077225491258929,
+    "proton_r2_correction": -0.2343710554489944,
+    "neutron_r2_correction": -0.3044697875412198,
+    "total_momentum_squared_inv_fm2": 8.527532542775152,
+    "total_position_squared_fm2": 88.55399374207869,
+    "center_position_squared_fm2": 0.27331479550024285,
+    "p_direct_fm_minus2": 14.474746449274342,
+    "p_exchange_fm_minus2": 5.947213906499189,
+    "momentum_exchange_long2006_componentwise_inv_fm2": 5.727127108280048,
+    "total_momentum_squared_long2006_componentwise_inv_fm2": 8.747619340994294,
+    "momentum_exchange_upper_lower_interference_inv_fm2": 0.2200867982191408,
+    "r_direct_fm2": 130.54957889869007,
+    "r_exchange_fm2": 41.99558515661137,
+    "p_species_fm_minus2": [
+      4.492664420788477,
+      4.034868121986675
+    ],
+    "r_species_fm2": [
+      52.000612473733625,
+      36.55338126834507
+    ],
+    "p_normal_exchange_inv_fm2": 5.467337622065863,
+    "p_pairing_contraction_inv_fm2": 0.47987628443332564,
+    "r_normal_exchange_fm2": 46.52467606186076,
+    "r_pairing_contraction_fm2": 4.529090905249389,
+    "average_neutron_number": 10.000000000000382,
+    "average_proton_number": 7.999999999999998,
+    "average_mass_number": 18.00000000000038,
+    "denominator_mass_number": 18.0,
+    "particle_number_variance": 3.061784265711798,
+    "canonical_purity_defect": 1.2963805376409177e-14,
+    "is_ensemble": false,
+    "approximation": "HFB correction after variation with average-particle-number denominators",
+    "pair_amplitude_convention": "signed real canonical kappa with physical time-reversed partner"
+  },
+  "direct_energies": {
+    "sigma": -1767.3960126457514,
+    "omega": 1300.7187056979822,
+    "rho": 0.46152030414525763,
+    "coulomb": 16.89975553881527,
+    "pi": 0.0
+  },
+  "exchange_energies": {
+    "sigma": 403.0794602734971,
+    "omega": -271.4379781192515,
+    "rho": -41.42660767035479,
+    "coulomb": -2.9718315624599634,
+    "pi": -14.980184988246338
+  },
+  "canonical_levels": [
+    {
+      "species": "n",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 0.002176389465040537,
+      "pair_amplitude": 0.04660099563246455,
+      "energy_minus_mass_mev": 9.65474092773593,
+      "gap_mev": 1.51234847020591
+    },
+    {
+      "species": "n",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 2.9771463482211578e-05,
+      "pair_amplitude": 0.005456242034786713,
+      "energy_minus_mass_mev": 31.026990685254532,
+      "gap_mev": 0.4095501203766087
+    },
+    {
+      "species": "n",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 1.0789324710824929e-06,
+      "pair_amplitude": 0.0010387161821148376,
+      "energy_minus_mass_mev": 37.17278178543461,
+      "gap_mev": 0.09072993486232633
+    },
+    {
+      "species": "n",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 6.050691507949144e-07,
+      "pair_amplitude": -0.0007778616745194724,
+      "energy_minus_mass_mev": 27.808937521944813,
+      "gap_mev": -0.05337713643912304
+    },
+    {
+      "species": "n",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 2.2243717424106147e-07,
+      "pair_amplitude": -0.0004716324042755853,
+      "energy_minus_mass_mev": -1528.353891486713,
+      "gap_mev": 1.4355106926590642
+    },
+    {
+      "species": "n",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 1.032623911257216e-08,
+      "pair_amplitude": -0.00010161810373127777,
+      "energy_minus_mass_mev": -1707.8400757916233,
+      "gap_mev": 0.3457736848670817
+    },
+    {
+      "species": "n",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 1.6546997334109154e-09,
+      "pair_amplitude": 4.0678000573687005e-05,
+      "energy_minus_mass_mev": -1599.1416994093122,
+      "gap_mev": -0.12957083308703932
+    },
+    {
+      "species": "n",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 2.0307947494183067e-10,
+      "pair_amplitude": -1.4250595598100535e-05,
+      "energy_minus_mass_mev": -1764.0428066166112,
+      "gap_mev": 0.05009202973170953
+    },
+    {
+      "species": "n",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 6.506624254804043e-11,
+      "pair_amplitude": 8.066364890341904e-06,
+      "energy_minus_mass_mev": -437.04680980353083,
+      "gap_mev": -0.00694586983152628
+    },
+    {
+      "species": "n",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 1.035422882148183e-14,
+      "pair_amplitude": -1.0175573139549591e-07,
+      "energy_minus_mass_mev": -1768.2404097081821,
+      "gap_mev": 0.00035853602188490487
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 0.3205939463257968,
+      "pair_amplitude": 0.46670490452217117,
+      "energy_minus_mass_mev": -5.686330427473308,
+      "gap_mev": 2.1197851165677206
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 0.00016128648249990802,
+      "pair_amplitude": 0.01269883731569404,
+      "energy_minus_mass_mev": 18.752557237080396,
+      "gap_mev": 0.6415935677999441
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 8.375071580907304e-06,
+      "pair_amplitude": 0.0028939594743332517,
+      "energy_minus_mass_mev": 34.78871310574095,
+      "gap_mev": 0.23898666562916424
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 7.388863762608263e-07,
+      "pair_amplitude": -0.0008595846847795799,
+      "energy_minus_mass_mev": -47.03936459187753,
+      "gap_mev": 0.06969206591785643
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 5.03879903892423e-07,
+      "pair_amplitude": -0.0007098448069805407,
+      "energy_minus_mass_mev": -1356.3889281203017,
+      "gap_mev": 1.9164234370189928
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 2.032221200072006e-07,
+      "pair_amplitude": 0.00045080159572448084,
+      "energy_minus_mass_mev": 33.69711097262211,
+      "gap_mev": 0.03624294460611472
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 5.50307653517764e-08,
+      "pair_amplitude": -0.00023458636431710852,
+      "energy_minus_mass_mev": -435.466172010755,
+      "gap_mev": 0.20125871162596565
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 2.4579130465523133e-08,
+      "pair_amplitude": -0.00015677732572479832,
+      "energy_minus_mass_mev": -1211.3911395898567,
+      "gap_mev": 0.3777988823062949
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 3.17103048786521e-09,
+      "pair_amplitude": 5.631190351797069e-05,
+      "energy_minus_mass_mev": -1706.9315256809598,
+      "gap_mev": -0.19150889901886337
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 8.393171777690983e-10,
+      "pair_amplitude": -2.8970971282997274e-05,
+      "energy_minus_mass_mev": -1832.720062654727,
+      "gap_mev": 0.10581467626131978
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 5.187093987765652e-11,
+      "pair_amplitude": 7.202148282242138e-06,
+      "energy_minus_mass_mev": -1883.0755789680234,
+      "gap_mev": -0.02703072200653402
+    },
+    {
+      "species": "n",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 7.659491191714592e-12,
+      "pair_amplitude": -2.767578579661121e-06,
+      "energy_minus_mass_mev": -1892.4732733578287,
+      "gap_mev": 0.010439151829255857
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 0.9919403252397144,
+      "pair_amplitude": 0.08941317801670991,
+      "energy_minus_mass_mev": -21.50557064942177,
+      "gap_mev": 2.72713690495826
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 0.0007694273221100772,
+      "pair_amplitude": 0.02772787953858119,
+      "energy_minus_mass_mev": 9.401630504456989,
+      "gap_mev": 0.8832625980316086
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 2.816752585111518e-05,
+      "pair_amplitude": 0.00530723397275858,
+      "energy_minus_mass_mev": 28.67094732107114,
+      "gap_mev": 0.37335465581262545
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 1.1210831406270254e-06,
+      "pair_amplitude": 0.0010588115430989356,
+      "energy_minus_mass_mev": 38.531343336410146,
+      "gap_mev": 0.09536218137809237
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 8.940364239882525e-07,
+      "pair_amplitude": -0.0009455345708550539,
+      "energy_minus_mass_mev": -1473.516405030021,
+      "gap_mev": 2.77423196977527
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 6.125244950673576e-07,
+      "pair_amplitude": -0.0007826392015999531,
+      "energy_minus_mass_mev": 92.85174870359458,
+      "gap_mev": -0.15551519608487
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 8.228721867921363e-08,
+      "pair_amplitude": -0.0002868574766467818,
+      "energy_minus_mass_mev": -1522.8886302722376,
+      "gap_mev": 0.8699743261934523
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 6.6474223272446325e-09,
+      "pair_amplitude": -8.153172562355479e-05,
+      "energy_minus_mass_mev": -829.6853314611302,
+      "gap_mev": 0.13423127703904364
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 2.1272274743728655e-09,
+      "pair_amplitude": -4.612187625948076e-05,
+      "energy_minus_mass_mev": -987.4899031215417,
+      "gap_mev": 0.09049010322604338
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 1.998441130849116e-09,
+      "pair_amplitude": 4.470392742092288e-05,
+      "energy_minus_mass_mev": -1694.9039022086836,
+      "gap_mev": -0.15095641001994006
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 5.1679712885176764e-11,
+      "pair_amplitude": -7.188860332511505e-06,
+      "energy_minus_mass_mev": -1856.352658330322,
+      "gap_mev": 0.02659665189560801
+    },
+    {
+      "species": "n",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 1.7132664186811784e-11,
+      "pair_amplitude": 4.139162256173203e-06,
+      "energy_minus_mass_mev": -1866.3829401228022,
+      "gap_mev": -0.015396691908575795
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 0.9982207578911514,
+      "pair_amplitude": 0.042143521522930986,
+      "energy_minus_mass_mev": -38.850507713726984,
+      "gap_mev": 2.7363648960592477
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 0.03180436867890349,
+      "pair_amplitude": 0.17547891842565982,
+      "energy_minus_mass_mev": -2.459274416409471,
+      "gap_mev": 1.5149057977220501
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 0.00016545051651889768,
+      "pair_amplitude": 0.012861692837472197,
+      "energy_minus_mass_mev": 18.499153309676785,
+      "gap_mev": 0.6433066192259379
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 8.957152976848957e-06,
+      "pair_amplitude": 0.0029928369060574925,
+      "energy_minus_mass_mev": 36.56782023026085,
+      "gap_mev": 0.25780177529933956
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 1.2240028696154255e-06,
+      "pair_amplitude": -0.001106345954677974,
+      "energy_minus_mass_mev": -1421.1730820145617,
+      "gap_mev": 3.130240475694909
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 7.47094955986822e-07,
+      "pair_amplitude": -0.00086434622567346,
+      "energy_minus_mass_mev": 76.36846067186423,
+      "gap_mev": -0.1432563119618905
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 2.4593526386700314e-07,
+      "pair_amplitude": 0.0004959185451088344,
+      "energy_minus_mass_mev": 35.47548288281337,
+      "gap_mev": 0.04163407515979718
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 1.8474132091173313e-07,
+      "pair_amplitude": -0.0004298154101267371,
+      "energy_minus_mass_mev": -1332.637729171691,
+      "gap_mev": 1.1399884277209529
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 6.569126740248691e-08,
+      "pair_amplitude": -0.000256303068821203,
+      "energy_minus_mass_mev": -173.37975628291292,
+      "gap_mev": 0.08554302547040511
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 1.678398952383089e-08,
+      "pair_amplitude": -0.00012955303640651352,
+      "energy_minus_mass_mev": -1521.654912164167,
+      "gap_mev": 0.3925856656268428
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 3.5058758157756816e-09,
+      "pair_amplitude": 5.921043660948814e-05,
+      "energy_minus_mass_mev": -1707.0544055956807,
+      "gap_mev": -0.20138093746362676
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 5.625664995372649e-10,
+      "pair_amplitude": -2.3718484336542585e-05,
+      "energy_minus_mass_mev": -1836.1128393924919,
+      "gap_mev": 0.08679125457769052
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 1.1897682784979348e-10,
+      "pair_amplitude": 1.09076499684997e-05,
+      "energy_minus_mass_mev": -1861.535723893918,
+      "gap_mev": -0.0404681051577908
+    },
+    {
+      "species": "n",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 4.905986424680787e-12,
+      "pair_amplitude": -2.214946144851578e-06,
+      "energy_minus_mass_mev": -1888.6781995039173,
+      "gap_mev": 0.008337843443303053
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 0.9800123826080579,
+      "pair_amplitude": 0.1399575383569544,
+      "energy_minus_mass_mev": -15.63760921482617,
+      "gap_mev": 2.663909711018736
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 0.0005731774848136834,
+      "pair_amplitude": 0.02393426314689046,
+      "energy_minus_mass_mev": 10.868205197584075,
+      "gap_mev": 0.8324019243465531
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 2.9384484846721076e-05,
+      "pair_amplitude": 0.005420666139762788,
+      "energy_minus_mass_mev": 29.504890022627706,
+      "gap_mev": 0.3903769188307289
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 9.965217517953433e-07,
+      "pair_amplitude": 0.0009982588635918464,
+      "energy_minus_mass_mev": 39.072667338467795,
+      "gap_mev": 0.0909892244680404
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 9.767145449032574e-07,
+      "pair_amplitude": -0.0009882882124843913,
+      "energy_minus_mass_mev": -1426.1551842979038,
+      "gap_mev": 2.806059898885964
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 7.556249775812662e-07,
+      "pair_amplitude": -0.0008692665912205663,
+      "energy_minus_mass_mev": 122.08822996196511,
+      "gap_mev": -0.2235573260493363
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 9.997759407896001e-08,
+      "pair_amplitude": -0.0003161923213570207,
+      "energy_minus_mass_mev": -1522.37953858366,
+      "gap_mev": 0.9586184187390567
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 1.2955080874835158e-08,
+      "pair_amplitude": -0.0001138203879234208,
+      "energy_minus_mass_mev": 23.543591503588004,
+      "gap_mev": -0.006839398248508912
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 1.1384340388039167e-08,
+      "pair_amplitude": 0.0001066974238600638,
+      "energy_minus_mass_mev": -1475.8273819269402,
+      "gap_mev": -0.31354673261597454
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 6.379588210661441e-09,
+      "pair_amplitude": -7.987232417751133e-05,
+      "energy_minus_mass_mev": -1679.375388727195,
+      "gap_mev": 0.2672327412150585
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 1.5334148905853914e-09,
+      "pair_amplitude": 3.9158841763519755e-05,
+      "energy_minus_mass_mev": -1697.3596687353745,
+      "gap_mev": -0.1324240716514661
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 1.5212572994213807e-10,
+      "pair_amplitude": -1.233392596895432e-05,
+      "energy_minus_mass_mev": -1852.830694608676,
+      "gap_mev": 0.045544985603938805
+    },
+    {
+      "species": "n",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 5.750173752882662e-14,
+      "pair_amplitude": -2.3979521084939273e-07,
+      "energy_minus_mass_mev": -1877.9567322705675,
+      "gap_mev": 0.0008975337888478135
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 0.014449868092680621,
+      "pair_amplitude": 0.11933595185351659,
+      "energy_minus_mass_mev": 1.9613101143850145,
+      "gap_mev": 2.079870334183209
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 0.00011616653734108111,
+      "pair_amplitude": 0.010777432100304721,
+      "energy_minus_mass_mev": 22.917757660609595,
+      "gap_mev": 0.6342689053544764
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 5.640503191390045e-06,
+      "pair_amplitude": 0.0023749676579090237,
+      "energy_minus_mass_mev": 37.402899155061164,
+      "gap_mev": 0.20854397687016396
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 8.535540682821722e-07,
+      "pair_amplitude": -0.0009238795049829985,
+      "energy_minus_mass_mev": 125.32431425730954,
+      "gap_mev": -0.2435821996551133
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 5.75729816990271e-07,
+      "pair_amplitude": -0.0007587684004525732,
+      "energy_minus_mass_mev": -1464.0973460067967,
+      "gap_mev": 2.2119582375310434
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 1.3324954861763433e-07,
+      "pair_amplitude": 0.00036503360237407956,
+      "energy_minus_mass_mev": 30.69625251068021,
+      "gap_mev": 0.027156649743268986
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 7.868816228304154e-08,
+      "pair_amplitude": -0.0002805140925002158,
+      "energy_minus_mass_mev": 54.06091772956984,
+      "gap_mev": -0.0339770428157761
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 4.243671822148504e-08,
+      "pair_amplitude": -0.0002060017388776351,
+      "energy_minus_mass_mev": -1606.6008895068999,
+      "gap_mev": 0.6592467198648548
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 1.2893010885040634e-08,
+      "pair_amplitude": 0.00011354739415244049,
+      "energy_minus_mass_mev": -1500.6576628810062,
+      "gap_mev": -0.3393152087385123
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 2.4038876873189206e-09,
+      "pair_amplitude": 4.902945728374026e-05,
+      "energy_minus_mass_mev": -1701.203083282006,
+      "gap_mev": -0.16618059074036998
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 1.5657391638768582e-09,
+      "pair_amplitude": -3.9569422050612754e-05,
+      "energy_minus_mass_mev": -1794.1176346190632,
+      "gap_mev": 0.1414699079720671
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 2.3407433394195055e-11,
+      "pair_amplitude": -4.838122920376446e-06,
+      "energy_minus_mass_mev": -1883.6784388865167,
+      "gap_mev": 0.01816402735323308
+    },
+    {
+      "species": "n",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 1.3111656052121523e-12,
+      "pair_amplitude": 1.1450613976827493e-06,
+      "energy_minus_mass_mev": -1879.9281406991122,
+      "gap_mev": -0.004290375127168989
+    },
+    {
+      "species": "n",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 0.0009187974647965133,
+      "pair_amplitude": 0.030297743744628694,
+      "energy_minus_mass_mev": 17.710905841037516,
+      "gap_mev": 1.4698451212328072
+    },
+    {
+      "species": "n",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 2.304564592504536e-05,
+      "pair_amplitude": 0.004800532764522013,
+      "energy_minus_mass_mev": 35.551627087786756,
+      "gap_mev": 0.40377051301691036
+    },
+    {
+      "species": "n",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 8.152064221920095e-07,
+      "pair_amplitude": 0.0009028874556834357,
+      "energy_minus_mass_mev": 39.16148300436123,
+      "gap_mev": 0.08245665771366593
+    },
+    {
+      "species": "n",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 7.173954955544871e-07,
+      "pair_amplitude": -0.0008469917242206035,
+      "energy_minus_mass_mev": 121.57302894705879,
+      "gap_mev": -0.2169559221878529
+    },
+    {
+      "species": "n",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 2.606398686198959e-07,
+      "pair_amplitude": -0.0005105289420657286,
+      "energy_minus_mass_mev": -1551.9980210597791,
+      "gap_mev": 1.5780424946956035
+    },
+    {
+      "species": "n",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 1.3774146565313404e-08,
+      "pair_amplitude": -0.00011736330932445259,
+      "energy_minus_mass_mev": -1667.3352015166251,
+      "gap_mev": 0.38984197812583116
+    },
+    {
+      "species": "n",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 1.2540760942097919e-08,
+      "pair_amplitude": 0.00011198553828431233,
+      "energy_minus_mass_mev": -1495.2778966216283,
+      "gap_mev": -0.3334429400981252
+    },
+    {
+      "species": "n",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 3.057934260095014e-09,
+      "pair_amplitude": -5.5298591760948875e-05,
+      "energy_minus_mass_mev": -99.7642812362775,
+      "gap_mev": 0.01031464000838652
+    },
+    {
+      "species": "n",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 1.0707843650958738e-09,
+      "pair_amplitude": 3.2722841623999154e-05,
+      "energy_minus_mass_mev": -1710.5143623304652,
+      "gap_mev": -0.1115202798704442
+    },
+    {
+      "species": "n",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 2.74030877797463e-10,
+      "pair_amplitude": -1.6553878026687163e-05,
+      "energy_minus_mass_mev": -1832.6665007745257,
+      "gap_mev": 0.06046023543804937
+    },
+    {
+      "species": "n",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 1.732503108027764e-12,
+      "pair_amplitude": -1.3162458387539775e-06,
+      "energy_minus_mass_mev": -1884.7354676171822,
+      "gap_mev": 0.004944436049398741
+    },
+    {
+      "species": "n",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 0.0001428043483415984,
+      "pair_amplitude": 0.01194922404425056,
+      "energy_minus_mass_mev": 31.992125434682748,
+      "gap_mev": 0.9201934693397219
+    },
+    {
+      "species": "n",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 4.403210818845268e-06,
+      "pair_amplitude": 0.0020983782858626054,
+      "energy_minus_mass_mev": 42.72628694836885,
+      "gap_mev": 0.20659757589770505
+    },
+    {
+      "species": "n",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 8.96851521728799e-07,
+      "pair_amplitude": -0.0009470220258189073,
+      "energy_minus_mass_mev": 139.14692365395297,
+      "gap_mev": -0.2758644445902933
+    },
+    {
+      "species": "n",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 1.0951946608249708e-07,
+      "pair_amplitude": 0.0003309372358740916,
+      "energy_minus_mass_mev": 27.2282494078878,
+      "gap_mev": 0.02232466395645706
+    },
+    {
+      "species": "n",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 9.095789727102332e-08,
+      "pair_amplitude": -0.00030159225619647874,
+      "energy_minus_mass_mev": -1636.479357248817,
+      "gap_mev": 0.9831777502121699
+    },
+    {
+      "species": "n",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 2.7021628371686917e-08,
+      "pair_amplitude": -0.00016438256489518106,
+      "energy_minus_mass_mev": 38.071070756289146,
+      "gap_mev": -0.014653805788587758
+    },
+    {
+      "species": "n",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 1.515069694583772e-08,
+      "pair_amplitude": 0.00012308816643485305,
+      "energy_minus_mass_mev": -1522.8895744240137,
+      "gap_mev": -0.3732989359688185
+    },
+    {
+      "species": "n",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 2.8721125794034926e-09,
+      "pair_amplitude": -5.3592094297148904e-05,
+      "energy_minus_mass_mev": -1802.1256799794528,
+      "gap_mev": 0.192462560248927
+    },
+    {
+      "species": "n",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 1.5457573227226562e-09,
+      "pair_amplitude": 3.931612036217806e-05,
+      "energy_minus_mass_mev": -1769.017919222716,
+      "gap_mev": -0.13859062166083655
+    },
+    {
+      "species": "n",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 4.481230418059182e-11,
+      "pair_amplitude": -6.6941992933137496e-06,
+      "energy_minus_mass_mev": -1891.7129095991331,
+      "gap_mev": 0.0252399637777056
+    },
+    {
+      "species": "n",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 6.396796140384267e-14,
+      "pair_amplitude": 2.529188830541822e-07,
+      "energy_minus_mass_mev": -1889.3349365803037,
+      "gap_mev": -0.0009524068583913639
+    },
+    {
+      "species": "p",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 8.018084090166763e-17,
+      "pair_amplitude": -8.95437551712396e-09,
+      "energy_minus_mass_mev": 12.192749192305087,
+      "gap_mev": -3.0934915322412243e-07
+    },
+    {
+      "species": "p",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 9.932938435060793e-19,
+      "pair_amplitude": -9.96641281257236e-10,
+      "energy_minus_mass_mev": 37.60340688149131,
+      "gap_mev": -6.875401423522104e-08
+    },
+    {
+      "species": "p",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 8.796293092921284e-20,
+      "pair_amplitude": 2.9658545299662395e-10,
+      "energy_minus_mass_mev": 43.84617604081723,
+      "gap_mev": 2.2913962848664062e-08
+    },
+    {
+      "species": "p",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 1.8204414729544788e-20,
+      "pair_amplitude": -1.3492373671647026e-10,
+      "energy_minus_mass_mev": 33.46398601949113,
+      "gap_mev": -7.399733654221686e-09
+    },
+    {
+      "species": "p",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 1.7875911322272316e-20,
+      "pair_amplitude": 1.3370082767983134e-10,
+      "energy_minus_mass_mev": -1518.1802522020444,
+      "gap_mev": -2.8900442949571876e-07
+    },
+    {
+      "species": "p",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 6.046555213575119e-22,
+      "pair_amplitude": 2.458974423122966e-11,
+      "energy_minus_mass_mev": -1712.2231470863858,
+      "gap_mev": -5.4014470384226997e-08
+    },
+    {
+      "species": "p",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 8.694939191505987e-23,
+      "pair_amplitude": -9.324665780338872e-12,
+      "energy_minus_mass_mev": -1508.4860807369946,
+      "gap_mev": 2.984208222378073e-08
+    },
+    {
+      "species": "p",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 8.361986166683612e-24,
+      "pair_amplitude": 2.8917099035961127e-12,
+      "energy_minus_mass_mev": -1739.3313445973772,
+      "gap_mev": -4.5573184146281395e-09
+    },
+    {
+      "species": "p",
+      "kappa": -4,
+      "degeneracy": 8,
+      "occupation": 3.0153763108639825e-24,
+      "pair_amplitude": -1.7364838930420733e-12,
+      "energy_minus_mass_mev": -528.4758175009408,
+      "gap_mev": 3.3600155623595565e-09
+    },
+    {
+      "species": "p",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 3.1844352619499855e-15,
+      "pair_amplitude": -5.64308006495564e-08,
+      "energy_minus_mass_mev": -4.890669365711574,
+      "gap_mev": -4.744324201815137e-07
+    },
+    {
+      "species": "p",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 7.509331313597846e-18,
+      "pair_amplitude": -2.740315914926217e-09,
+      "energy_minus_mass_mev": 26.659370872607838,
+      "gap_mev": -1.4152575098089948e-07
+    },
+    {
+      "species": "p",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 2.2060405238265715e-19,
+      "pair_amplitude": -4.696850565885003e-10,
+      "energy_minus_mass_mev": 37.05050498569835,
+      "gap_mev": -2.8844979034862137e-08
+    },
+    {
+      "species": "p",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 1.1135021351688805e-19,
+      "pair_amplitude": 3.3369179420068394e-10,
+      "energy_minus_mass_mev": -76.19467341481504,
+      "gap_mev": -2.8491157533047794e-08
+    },
+    {
+      "species": "p",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 4.983547250263007e-20,
+      "pair_amplitude": 2.2323859993848776e-10,
+      "energy_minus_mass_mev": -1295.7737122648778,
+      "gap_mev": -4.080763200041381e-07
+    },
+    {
+      "species": "p",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 3.649078878978982e-21,
+      "pair_amplitude": -6.040760613504176e-11,
+      "energy_minus_mass_mev": 20.210957322678837,
+      "gap_mev": -9.45231274292492e-10
+    },
+    {
+      "species": "p",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 3.046513786814912e-21,
+      "pair_amplitude": 5.519523336986263e-11,
+      "energy_minus_mass_mev": -1483.2233836119976,
+      "gap_mev": -1.0685391118337187e-07
+    },
+    {
+      "species": "p",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 4.738427369520009e-22,
+      "pair_amplitude": 2.1767929090063858e-11,
+      "energy_minus_mass_mev": -256.22195393884397,
+      "gap_mev": -4.335518187758772e-09
+    },
+    {
+      "species": "p",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 1.9861430759350772e-22,
+      "pair_amplitude": -1.4093058842500291e-11,
+      "energy_minus_mass_mev": -1697.630148046054,
+      "gap_mev": 4.526833363354442e-08
+    },
+    {
+      "species": "p",
+      "kappa": -3,
+      "degeneracy": 6,
+      "occupation": 4.1033621826941545e-23,
+      "pair_amplitude": 6.405749118752713e-12,
+      "energy_minus_mass_mev": -1777.0565223725146,
+      "gap_mev": -1.0917532805890958e-08
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 0.999999999999997,
+      "pair_amplitude": -4.197131633199988e-08,
+      "energy_minus_mass_mev": -21.485287836687007,
+      "gap_mev": -6.753423858985561e-07
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 3.556917182638339e-17,
+      "pair_amplitude": -6.089743137654627e-09,
+      "energy_minus_mass_mev": 14.017088689461048,
+      "gap_mev": -2.1103855135892119e-07
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 1.138775031239894e-18,
+      "pair_amplitude": -1.0679509283057722e-09,
+      "energy_minus_mass_mev": 35.18167155376227,
+      "gap_mev": -6.538111808275005e-08
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 9.827713717836743e-21,
+      "pair_amplitude": 2.800123038777753e-12,
+      "energy_minus_mass_mev": -1397.5708984987268,
+      "gap_mev": -2.501320160567712e-09
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 0.0,
+      "pair_amplitude": -9.983180928519435e-12,
+      "energy_minus_mass_mev": -1527.2357406036451,
+      "gap_mev": 3.386548255434285e-08
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 0.0,
+      "pair_amplitude": 9.439732852362761e-11,
+      "energy_minus_mass_mev": -1499.3677915563185,
+      "gap_mev": -1.8942822906204286e-07
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 0.0,
+      "pair_amplitude": -1.6689635884381254e-10,
+      "energy_minus_mass_mev": 29.260804418129737,
+      "gap_mev": -6.9751804337903165e-09
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 0.0,
+      "pair_amplitude": 1.8771440136775026e-11,
+      "energy_minus_mass_mev": -1622.5403641911187,
+      "gap_mev": -3.454892675124505e-08
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 0.0,
+      "pair_amplitude": 2.664454822511621e-10,
+      "energy_minus_mass_mev": -133.16056386677576,
+      "gap_mev": -4.843241817936553e-08
+    },
+    {
+      "species": "p",
+      "kappa": -2,
+      "degeneracy": 4,
+      "occupation": 0.0,
+      "pair_amplitude": 3.537740554492092e-10,
+      "energy_minus_mass_mev": -1221.800091334125,
+      "gap_mev": -5.987713659162375e-07
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 1.0,
+      "pair_amplitude": -1.913657461349034e-08,
+      "energy_minus_mass_mev": -38.391775077626335,
+      "gap_mev": -7.830015317158581e-07
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 3.8820932381445045e-16,
+      "pair_amplitude": -1.9725546879275417e-08,
+      "energy_minus_mass_mev": -0.1435407759819327,
+      "gap_mev": -3.079257852744462e-07
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 4.5524007970057944e-18,
+      "pair_amplitude": -2.160571132530365e-09,
+      "energy_minus_mass_mev": 26.09876666916523,
+      "gap_mev": -1.124705974040069e-07
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 1.0513907074183329e-19,
+      "pair_amplitude": -4.1584218962047415e-10,
+      "energy_minus_mass_mev": 36.635130613198385,
+      "gap_mev": -2.5724678140211727e-08
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 7.418451412036605e-20,
+      "pair_amplitude": 3.404751262196686e-10,
+      "energy_minus_mass_mev": 87.85579643512631,
+      "gap_mev": 4.12900065798128e-08
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 5.435738007483766e-21,
+      "pair_amplitude": 2.8519795129249368e-11,
+      "energy_minus_mass_mev": -1433.2382019142876,
+      "gap_mev": -5.128486556302924e-08
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 5.493426535464569e-22,
+      "pair_amplitude": 1.4076112341023854e-10,
+      "energy_minus_mass_mev": -1423.453901269728,
+      "gap_mev": -2.768894718130824e-07
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": -1.7868584678966932e-11,
+      "energy_minus_mass_mev": -1671.0607897023513,
+      "gap_mev": 5.112573909045715e-08
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": -1.1921193136387173e-12,
+      "energy_minus_mass_mev": -1872.3312166674214,
+      "gap_mev": 8.968862129003275e-09
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": 4.082427286872032e-12,
+      "energy_minus_mass_mev": -1856.018678598053,
+      "gap_mev": -6.68106109743118e-09
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": -5.644312005527116e-11,
+      "energy_minus_mass_mev": 22.28842028666554,
+      "gap_mev": -1.1178102620263218e-09
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": 5.1697289305195633e-11,
+      "energy_minus_mass_mev": -275.13866658094366,
+      "gap_mev": -1.4113231182862741e-08
+    },
+    {
+      "species": "p",
+      "kappa": -1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": 4.229794631940601e-10,
+      "energy_minus_mass_mev": -1341.3922025464713,
+      "gap_mev": -8.006548077031104e-07
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 0.9999999999999938,
+      "pair_amplitude": -8.756942694439907e-08,
+      "energy_minus_mass_mev": -15.59728982960553,
+      "gap_mev": -6.528364397197486e-07
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 2.729730410557397e-17,
+      "pair_amplitude": -5.614024235145632e-09,
+      "energy_minus_mass_mev": 14.957160054299152,
+      "gap_mev": -2.0103035251634226e-07
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 4.100975971259962e-18,
+      "pair_amplitude": 1.1183633532592238e-10,
+      "energy_minus_mass_mev": -1507.0884973432594,
+      "gap_mev": -2.244265682796124e-07
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 1.2790756609310692e-18,
+      "pair_amplitude": -1.0952014105798643e-09,
+      "energy_minus_mass_mev": 35.71581815917796,
+      "gap_mev": -6.887824410023658e-08
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 8.323389164905204e-20,
+      "pair_amplitude": 3.2087720646954084e-10,
+      "energy_minus_mass_mev": -17.069517075795602,
+      "gap_mev": -8.733080336085774e-09
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 6.197298666471188e-20,
+      "pair_amplitude": -1.5423819992688584e-10,
+      "energy_minus_mass_mev": 32.88916120177021,
+      "gap_mev": -7.044464138878268e-09
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": -6.6470884765056776e-12,
+      "energy_minus_mass_mev": -1732.782068983398,
+      "gap_mev": 2.8262300011544832e-08
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": 1.4157032924698202e-11,
+      "energy_minus_mass_mev": -80.43126295553373,
+      "gap_mev": 1.7948669968130759e-09
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": 2.898391412969042e-12,
+      "energy_minus_mass_mev": -1869.499807218341,
+      "gap_mev": -4.486761841601136e-09
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": -4.2990488587234486e-11,
+      "energy_minus_mass_mev": -1467.8244219358894,
+      "gap_mev": 7.578124734494513e-08
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": 2.4182698619960354e-11,
+      "energy_minus_mass_mev": -1637.8470211867611,
+      "gap_mev": -4.669258664524557e-08
+    },
+    {
+      "species": "p",
+      "kappa": 1,
+      "degeneracy": 2,
+      "occupation": 0.0,
+      "pair_amplitude": 3.68830542335499e-10,
+      "energy_minus_mass_mev": -1205.147274695704,
+      "gap_mev": -6.165638774574867e-07
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 4.929215214416923e-16,
+      "pair_amplitude": -2.2201835992586116e-08,
+      "energy_minus_mass_mev": 3.62218403818747,
+      "gap_mev": -4.6829954467172965e-07
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 5.206193598138932e-18,
+      "pair_amplitude": -2.281708482286611e-09,
+      "energy_minus_mass_mev": 30.830498545834985,
+      "gap_mev": -1.3068937479318793e-07
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 1.4595764249220397e-19,
+      "pair_amplitude": -3.820440321376227e-10,
+      "energy_minus_mass_mev": 39.67614315491471,
+      "gap_mev": -2.4189304138901985e-08
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 1.403514904485245e-19,
+      "pair_amplitude": 3.746351431026502e-10,
+      "energy_minus_mass_mev": 122.52650176123291,
+      "gap_mev": 6.291130916613483e-08
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 6.25838360938178e-20,
+      "pair_amplitude": 2.501676159967869e-10,
+      "energy_minus_mass_mev": -1400.0203293786788,
+      "gap_mev": -4.880219874437606e-07
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 4.081354438494613e-21,
+      "pair_amplitude": 6.3885479088946e-11,
+      "energy_minus_mass_mev": -1559.9104797456598,
+      "gap_mev": -1.3052275838027677e-07
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 2.7774828282184642e-21,
+      "pair_amplitude": -5.270182945761769e-11,
+      "energy_minus_mass_mev": -970.6928512364777,
+      "gap_mev": 6.384583884484192e-08
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 1.8809535881094463e-21,
+      "pair_amplitude": -4.3369961817937546e-11,
+      "energy_minus_mass_mev": -489.2148126237306,
+      "gap_mev": 2.6830010284897298e-08
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 1.6538675003905669e-21,
+      "pair_amplitude": 4.0667769797116887e-11,
+      "energy_minus_mass_mev": -13.151785959765562,
+      "gap_mev": 3.752624591099562e-09
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 1.04999434421933e-22,
+      "pair_amplitude": -1.0246923165072794e-11,
+      "energy_minus_mass_mev": -1728.9802426799981,
+      "gap_mev": 3.558149515388277e-08
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 9.447884048803212e-23,
+      "pair_amplitude": 9.720022656859794e-12,
+      "energy_minus_mass_mev": -1818.0366553704043,
+      "gap_mev": -1.8915342979578464e-08
+    },
+    {
+      "species": "p",
+      "kappa": 2,
+      "degeneracy": 4,
+      "occupation": 1.3113968864746773e-24,
+      "pair_amplitude": 1.14516238081091e-12,
+      "energy_minus_mass_mev": -1898.1828507954538,
+      "gap_mev": -1.0181403931164592e-09
+    },
+    {
+      "species": "p",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 3.846099081380555e-17,
+      "pair_amplitude": -6.201692576531445e-09,
+      "energy_minus_mass_mev": 21.40384977445467,
+      "gap_mev": -3.0120399641081983e-07
+    },
+    {
+      "species": "p",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 7.524309847143577e-19,
+      "pair_amplitude": -8.674277979834184e-10,
+      "energy_minus_mass_mev": 41.68985074616535,
+      "gap_mev": -6.445179241417718e-08
+    },
+    {
+      "species": "p",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 1.1475018113035472e-19,
+      "pair_amplitude": 3.38747961071878e-10,
+      "energy_minus_mass_mev": 122.08044891217821,
+      "gap_mev": 5.8814543185764904e-08
+    },
+    {
+      "species": "p",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 2.1994397140887585e-20,
+      "pair_amplitude": 1.4830508130501484e-10,
+      "energy_minus_mass_mev": -1515.2199501207404,
+      "gap_mev": -3.170375947355693e-07
+    },
+    {
+      "species": "p",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 1.3338752799796967e-20,
+      "pair_amplitude": -1.1549351843197539e-10,
+      "energy_minus_mass_mev": 20.229405661904593,
+      "gap_mev": -3.767702082192138e-09
+    },
+    {
+      "species": "p",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 2.327648636562651e-21,
+      "pair_amplitude": -4.824571106909456e-11,
+      "energy_minus_mass_mev": -1466.4977274100806,
+      "gap_mev": 9.249144290548353e-08
+    },
+    {
+      "species": "p",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 8.410830007710058e-22,
+      "pair_amplitude": 2.9001431012465262e-11,
+      "energy_minus_mass_mev": -1699.5884061091645,
+      "gap_mev": -6.376417407763088e-08
+    },
+    {
+      "species": "p",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 7.633050036053816e-23,
+      "pair_amplitude": 8.736732819556066e-12,
+      "energy_minus_mass_mev": -120.28081686296753,
+      "gap_mev": 2.6928364125625523e-10
+    },
+    {
+      "species": "p",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 2.904043538226975e-23,
+      "pair_amplitude": -5.38891783031747e-12,
+      "energy_minus_mass_mev": -1733.0273919589886,
+      "gap_mev": 2.2200331692679245e-08
+    },
+    {
+      "species": "p",
+      "kappa": 3,
+      "degeneracy": 6,
+      "occupation": 9.587641394930707e-24,
+      "pair_amplitude": 3.0963916733485824e-12,
+      "energy_minus_mass_mev": -1822.146027559199,
+      "gap_mev": -5.359376329020895e-09
+    },
+    {
+      "species": "p",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 5.1731904917032405e-18,
+      "pair_amplitude": -2.274464880296735e-09,
+      "energy_minus_mass_mev": 36.53305208823235,
+      "gap_mev": -1.6912723032906078e-07
+    },
+    {
+      "species": "p",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 1.5321724372246566e-19,
+      "pair_amplitude": 3.914297430222513e-10,
+      "energy_minus_mass_mev": 139.38406676883926,
+      "gap_mev": 7.317092274323667e-08
+    },
+    {
+      "species": "p",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 9.067911377261111e-20,
+      "pair_amplitude": -3.0112972914112964e-10,
+      "energy_minus_mass_mev": 44.0435936099808,
+      "gap_mev": -2.5239512405169918e-08
+    },
+    {
+      "species": "p",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 5.763556216990516e-21,
+      "pair_amplitude": 7.591808886550214e-11,
+      "energy_minus_mass_mev": -1623.4122186970967,
+      "gap_mev": -1.782512162375989e-07
+    },
+    {
+      "species": "p",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 3.018492452709047e-21,
+      "pair_amplitude": -5.494080862809489e-11,
+      "energy_minus_mass_mev": -1482.177887295566,
+      "gap_mev": 1.0601689583573834e-07
+    },
+    {
+      "species": "p",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 1.0089475317522293e-21,
+      "pair_amplitude": 3.1763934450123925e-11,
+      "energy_minus_mass_mev": 32.440959291524564,
+      "gap_mev": 2.690752857941951e-09
+    },
+    {
+      "species": "p",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 9.646039198536434e-22,
+      "pair_amplitude": -3.105807334419837e-11,
+      "energy_minus_mass_mev": -8.190664572408082,
+      "gap_mev": 6.769040432280437e-11
+    },
+    {
+      "species": "p",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 1.0929368304612215e-22,
+      "pair_amplitude": 1.0454361914786864e-11,
+      "energy_minus_mass_mev": -1821.9194121516666,
+      "gap_mev": -2.440918091075249e-08
+    },
+    {
+      "species": "p",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 7.349811691246251e-23,
+      "pair_amplitude": -8.573104275110316e-12,
+      "energy_minus_mass_mev": -1765.2010285935671,
+      "gap_mev": 2.7955352354027476e-08
+    },
+    {
+      "species": "p",
+      "kappa": 4,
+      "degeneracy": 8,
+      "occupation": 1.1967214609169872e-24,
+      "pair_amplitude": 1.0939476499652245e-12,
+      "energy_minus_mass_mev": -1901.7685201191707,
+      "gap_mev": -1.6115620738670413e-09
+    }
+  ],
+  "quasiparticle_energies_mev": {
+    "n": {
+      "-4": [
+        13.723416449634442,
+        24.57233559008614,
+        47.11709545471945,
+        78.00659506052216,
+        126.85163419262994
+      ],
+      "-3": [
+        2.22963877387906,
+        16.444584781183266,
+        32.89190093933621,
+        58.32064136959616,
+        91.99196393242414,
+        145.08364901152117
+      ],
+      "-2": [
+        11.352085096976907,
+        15.2421411552873,
+        25.160902106986896,
+        49.42581790013696,
+        81.99386280989665,
+        133.22292646650817
+      ],
+      "-1": [
+        3.8111261720432594,
+        16.01305860185903,
+        32.40761240099005,
+        34.58748515675052,
+        60.53048725724693,
+        94.8474256358511,
+        147.74749953108858
+      ],
+      "1": [
+        9.496175924061163,
+        12.190461120651662,
+        26.442980048783056,
+        50.15047277786243,
+        83.32832578794478,
+        133.51037855645495
+      ],
+      "2": [
+        7.660604105374887,
+        18.36816395189362,
+        36.19747785450454,
+        61.16470809384873,
+        95.54365264492617,
+        147.659949316532
+      ],
+      "3": [
+        17.025031855108637,
+        29.191726679478734,
+        52.06041483145805,
+        84.35197843242531,
+        134.28826976791538
+      ],
+      "4": [
+        22.76951816881251,
+        37.89129551103565,
+        61.64883594913613,
+        95.33481362001135,
+        147.91262536077875
+      ]
+    },
+    "p": {
+      "-4": [
+        18.874699099178088,
+        29.938482856152632,
+        52.681770310502316,
+        83.53812582011437,
+        132.5707103249224
+      ],
+      "-3": [
+        5.325679777442929,
+        22.0765263322553,
+        38.435314949634176,
+        63.969255747238776,
+        97.61152606923997,
+        151.02259550822828
+      ],
+      "-2": [
+        10.955740708528992,
+        17.03028556647064,
+        30.668943314056378,
+        55.10209673891859,
+        87.63641200253187,
+        139.22495943387753
+      ],
+      "-1": [
+        8.81336665875574,
+        21.548485257492985,
+        27.862227949468206,
+        40.12352859765633,
+        66.24944126434184,
+        100.52512884451835,
+        153.78086786685253
+      ],
+      "1": [
+        5.067742701445468,
+        17.86530695337524,
+        31.945995816088953,
+        55.78442230728001,
+        88.91200683937382,
+        139.4364080154328
+      ],
+      "2": [
+        12.063501175548026,
+        23.770743642131265,
+        41.70473014835375,
+        66.79343870191065,
+        101.11234124967928,
+        153.55717356463128
+      ],
+      "3": [
+        22.40812330390054,
+        34.219521497050664,
+        57.43796381900097,
+        89.74113419422474,
+        140.014341916562
+      ],
+      "4": [
+        28.45922929367407,
+        43.12139613802151,
+        66.9117336535819,
+        100.60270695983922,
+        153.451285842179
+      ]
+    }
+  },
+  "diagnostics": {
+    "canonical_offdiagonal_error": 7.865430048048534e-14,
+    "no_sea": "full",
+    "gap_weighting": "signed uv over canonical states with expectation of h_D > 0",
+    "n": {
+      "number_error": 3.801403636316536e-13,
+      "idempotency_error": 4.5475342241863004e-14,
+      "commutator_error_mev": 1.5158638233536692e-12,
+      "particle_hole_symmetry_error_mev": 7.73070496506989e-12,
+      "mode": "full_dirac_no_sea_hfb",
+      "virtual_sea_particle_number": 2.0487796661609466e-05,
+      "dirac_spectral_gap_mev": 1065.0060191854373,
+      "canonical_normalization_error": 1.1546319456101628e-13,
+      "canonical_pair_symmetry_error": 9.110670117634667e-14,
+      "chemical_potential_evaluations": 20,
+      "normal_h_commutator_mev": 0.16541729770760583,
+      "particle_number_variance": 3.061784265711702,
+      "gap_signed_uv_denominator": 5.4467930331499215,
+      "full_fresh_hfb_commutator_mev": 2.945582726177065e-06,
+      "sea_physical_pairing_coupling_frobenius_mev": 0.3612469846588696
+    },
+    "p": {
+      "number_error": 0.0,
+      "idempotency_error": 1.3322676295501878e-15,
+      "commutator_error_mev": 1.4139800441625994e-12,
+      "particle_hole_symmetry_error_mev": 8.86757334228605e-12,
+      "mode": "full_dirac_no_sea_hfb",
+      "virtual_sea_particle_number": 2.3744241298235403e-18,
+      "dirac_spectral_gap_mev": 1059.863802106329,
+      "canonical_normalization_error": 4.488076577047195e-14,
+      "canonical_pair_symmetry_error": 1.9459341051628017e-15,
+      "chemical_potential_evaluations": 25,
+      "normal_h_commutator_mev": 1.3926637620897964e-12,
+      "particle_number_variance": 9.259214532328546e-14,
+      "gap_signed_uv_denominator": -1.0573874682503892e-06,
+      "full_fresh_hfb_commutator_mev": 3.971139780123423e-06,
+      "sea_physical_pairing_coupling_frobenius_mev": 1.0432705613771896e-07
+    }
+  },
+  "settings": {
+    "parameter_set": "PKO1",
+    "shells": 12,
+    "kappa_max": 4,
+    "spacing": 0.1,
+    "radius": 16.0,
+    "oscillator_length": 1.628159533142947,
+    "radial_cusp_correction": true,
+    "pairing_force": "Gogny D1S finite-range J=0",
+    "pairing_strength": 1.0,
+    "pairing_components": "long2010_radial",
+    "pairing_spin": "full",
+    "pairing_seed_mev": 2.0,
+    "mixing": 0.3,
+    "pairing_mixing": 0.45,
+    "tolerance": 1e-05,
+    "backend": "fortran",
+    "threads": 1,
+    "fock_outer_workers": 1,
+    "fock_inner_threads": 1,
+    "no_sea": "full",
+    "fock_scale": 1.0,
+    "isovector_fock_scale": 1.0,
+    "pion_vertex_scale": 1.0,
+    "rho_tensor_vertex_scale": 1.0,
+    "delta_extension": {
+      "mass_mev": 980.0,
+      "coupling": 0.0,
+      "label": "delta-constant-v1",
+      "vertex_convention": "-g_delta psi_bar tau_3 delta psi; tau_3(p)=+1",
+      "density_dependence": "constant"
+    },
+    "derivative_cusp_correction": true,
+    "derivative_channel_details": {
+      "exchange_bare": {
+        "pi": 26.080439363023064
+      },
+      "exchange_contact": {
+        "pi": -41.060624351269404
+      },
+      "direct_bare": {
+        "pi": 0.0
+      },
+      "direct_contact": {
+        "pi": 0.0
+      }
+    },
+    "fock_acceleration": "auto",
+    "scf": "anderson",
+    "scf_statistics": {
+      "updates": 23,
+      "anderson": 21,
+      "bounded": 0,
+      "linear": 2,
+      "fallbacks": 0,
+      "rejected": 0,
+      "history_pruned": 0,
+      "external_restarts": 0
+    },
+    "timings_seconds": {
+      "bogoliubov": 1.11271829623729,
+      "particle_hole": 4.582297394052148,
+      "pairing": 0.2753589153289795,
+      "setup": 2.55234107747674,
+      "iterations": 6.006838116794825,
+      "total": 9.450817155651748
+    }
+  },
+  "validation_status": "Self-consistent RHFB + Gogny D1S finite-range J=0 in a Dirac HO basis; validation applies only to explicitly benchmarked model, basis and no-sea choices",
+  "parameter_overrides": {},
+  "stability_status": "Stationary SCF solution; no collective minimum/global-ground-state certification"
+}

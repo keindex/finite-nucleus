@@ -1,0 +1,59 @@
+{
+  "default_regression": [
+    {
+      "case": "FSUGOLD_O16",
+      "differences": {
+        "energy_no_cm": 0.0,
+        "energy_with_microscopic_cm": 0.0,
+        "charge_rms_radius": 0.0
+      },
+      "iterations": 21
+    },
+    {
+      "case": "PKO1_O16",
+      "differences": {
+        "energy_no_cm": 0.0,
+        "energy_with_microscopic_cm": 0.0,
+        "charge_rms_radius": 0.0
+      },
+      "iterations": 18
+    },
+    {
+      "case": "PKO1_O18_rhfb",
+      "differences": {
+        "energy_no_cm": 0.0,
+        "energy_with_microscopic_cm": 0.0,
+        "charge_rms_radius": 0.0
+      },
+      "iterations": 24
+    }
+  ],
+  "restart": [
+    {
+      "case": "FSUGOLD_O16",
+      "kind": "converged",
+      "iterations": 1,
+      "energy_difference_mev": -3.6798155633732677e-09
+    },
+    {
+      "case": "PKO1_O16",
+      "kind": "converged",
+      "iterations": 1,
+      "energy_difference_mev": 0.0
+    },
+    {
+      "case": "PKO1_O18_rhfb",
+      "kind": "converged",
+      "iterations": 1,
+      "energy_difference_mev": 0.0
+    },
+    {
+      "case": "PKO1_O18_rhfb",
+      "kind": "interrupted",
+      "iterations": 23,
+      "energy_difference_mev": -5.996980689815246e-11
+    }
+  ],
+  "pairing_gap_n_mev": 1.9500117153486358,
+  "passed": true
+}

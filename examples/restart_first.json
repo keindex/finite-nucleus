@@ -1,0 +1,18 @@
+{
+  "calculation": "rhb",
+  "solver": {
+    "parameter_set": "DD-ME2",
+    "z": 8,
+    "n": 10,
+    "shells": 8,
+    "kappa_max": 3,
+    "backend": "python",
+    "checkpoint_interval": 5,
+    "pairing_strength_n": 1.0,
+    "pairing_strength_p": 0.0,
+    "energy_tolerance": 1e-07
+  },
+  "output": {
+    "directory": "output/restart_first"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "workbench.editorAssociations": {
+    "*.csv": "csvGraph.editor"
+  },
+  "markdown.math.enabled": true
+}

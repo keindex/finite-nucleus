@@ -1,0 +1,44 @@
+[
+  {
+    "parameter": "PKO1",
+    "acceleration": "dense",
+    "workers": 1,
+    "field_error_mev": 5.684341886080802e-14,
+    "energy_error_mev": 0.0
+  },
+  {
+    "parameter": "PKO1",
+    "acceleration": "lowrank",
+    "workers": 1,
+    "field_error_mev": 5.684341886080802e-14,
+    "energy_error_mev": 0.0
+  },
+  {
+    "parameter": "PKO1",
+    "acceleration": "lowrank",
+    "workers": 2,
+    "field_error_mev": 5.684341886080802e-14,
+    "energy_error_mev": 0.0
+  },
+  {
+    "parameter": "PKA1",
+    "acceleration": "dense",
+    "workers": 1,
+    "field_error_mev": 1.4210854715202004e-14,
+    "energy_error_mev": 0.0
+  },
+  {
+    "parameter": "PKA1",
+    "acceleration": "lowrank",
+    "workers": 1,
+    "field_error_mev": 5.684341886080802e-14,
+    "energy_error_mev": 0.0
+  },
+  {
+    "parameter": "PKA1",
+    "acceleration": "lowrank",
+    "workers": 2,
+    "field_error_mev": 1.1368683772161603e-13,
+    "energy_error_mev": 0.0
+  }
+]
