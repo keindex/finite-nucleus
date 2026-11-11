@@ -1,0 +1,22 @@
+[
+  {
+    "file": "CREX_AcceptanceFunction.txt",
+    "source": "https://arxiv.org/src/2205.11593",
+    "archive_member": "anc/CREX_AcceptanceFunction.txt",
+    "sha256": "c4bbbdf2125adb506ce5c91836d225b988c7843c2e46d3252680050e163ca9c3",
+    "angle_unit": "degree",
+    "bin_width_degree": 0.05,
+    "bins": 100,
+    "acceptance_normalization": "arbitrary, cancels in the ratio"
+  },
+  {
+    "file": "PREX-2_AcceptanceFunction.txt",
+    "source": "https://arxiv.org/src/2102.10767",
+    "archive_member": "anc/PREX-2_AcceptanceFunction.txt",
+    "sha256": "2926c7efbe175193d4e2fa3f8dbc3fff70e7719fb17be59fd2bdf6209296bf2a",
+    "angle_unit": "degree",
+    "bin_width_degree": 0.05,
+    "bins": 100,
+    "acceptance_normalization": "arbitrary, cancels in the ratio"
+  }
+]

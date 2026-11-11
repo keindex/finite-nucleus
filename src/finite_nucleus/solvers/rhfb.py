@@ -169,6 +169,10 @@ def solve_rhfb(z=8, n=10, *, parameter_set="PKO2", shells=8, kappa_max=3, spacin
                              basis_lower={k: b[1] for k, b in space.basis.items()},
                              component_mode=pairing_components, strength=1., spin_channel=pairing_spin,
                              parameters=GognyParameters(**force_parameters))
+    # Continue the free sea band instead of relabelling it when a truncated
+    # lower-component level crosses zero total Dirac energy during SCF.
+    sea_band_counts = {k: int(np.count_nonzero(np.linalg.eigvalsh(h) < 0))
+                       for k, h in space.kinetic.items()}
     potentials, ws = controls.initial_fields(space, initial_fields)
     deltas = {(t, k): space.project_local(k, np.array([(seeds[t] if strengths[t] else 0.)*ws, np.zeros_like(ws)]))
               for t, k in potentials}
@@ -205,7 +209,8 @@ def solve_rhfb(z=8, n=10, *, parameter_set="PKO2", shells=8, kappa_max=3, spacin
                 else:
                     blocks[k] = (h-space.parameters.M*np.eye(h.shape[0]), deltas[t, k])
             states[t] = (solve_bogoliubov(blocks, number, number_tolerance=number_tolerance) if no_sea == "projected"
-                         else solve_dirac_bogoliubov(blocks, number, space.parameters.M, number_tolerance=number_tolerance))
+                         else solve_dirac_bogoliubov(blocks, number, space.parameters.M,
+                             number_tolerance=number_tolerance, sea_band_counts=sea_band_counts))
             for k, block in states[t]["blocks"].items():
                 if no_sea == "projected":
                     p = projectors[t, k]
@@ -291,7 +296,11 @@ def solve_rhfb(z=8, n=10, *, parameter_set="PKO2", shells=8, kappa_max=3, spacin
             identity = np.eye(space.kinetic[k].shape[0])
             hfresh = space.kinetic[k]+fields.potentials[t, k]
             ev, basis = eigh(hfresh, check_finite=False)
-            q, p = basis[:, ev < 0], basis[:, ev > 0]
+            if no_sea == "full":
+                count = sea_band_counts[k]
+                q, p = basis[:, :count], basis[:, count:]
+            else:
+                q, p = basis[:, ev < 0], basis[:, ev > 0]
             sea_coupling = max(sea_coupling, float(np.linalg.norm(q.T @ fresh_delta[t, k] @ p)))
             normal_h = hfresh-(space.parameters.M+states[t]["chemical_potential"])*identity
             hfb = np.block([[normal_h, fresh_delta[t, k]], [fresh_delta[t, k], -normal_h]])
@@ -324,6 +333,8 @@ def solve_rhfb(z=8, n=10, *, parameter_set="PKO2", shells=8, kappa_max=3, spacin
                 "backend": functional.backend, "threads": threads, "fock_outer_workers": fock_outer_workers,
                 "requested_thread_budget": functional.requested_thread_budget,
                 "fock_inner_threads": functional.inner_threads, "no_sea": no_sea,
+                "sea_band_selection": "free_dirac_dimensions" if no_sea == "full" else "positive_energy_projection",
+                "sea_band_counts": {str(k): count for k, count in sea_band_counts.items()} if no_sea == "full" else None,
                 "fock_scale": functional.fock_scale,
                 "isovector_fock_scale": functional.isovector_fock_scale,
                 "pion_vertex_scale":pion_vertex_scale,"rho_tensor_vertex_scale":rho_tensor_vertex_scale,

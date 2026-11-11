@@ -1,7 +1,9 @@
 """Full Dirac-Nambu stationary branch continuously connected to no-sea HF.
 
-h is the complete real Dirac matrix with rest mass removed. Normal states
-below -M define the sea band. For each particle-hole pair, select the +E
+h is the complete real Dirac matrix with rest mass removed. An explicit
+sea band dimension preserves its continuation from the free Dirac basis.
+Without that dimension, normal states below -M define the sea band.
+For each particle-hole pair, select the +E
 physical quasiparticle or the -E sea quasiparticle, never both. The resulting
 D-column transformation is canonical and stationary in the FULL 2D matrix;
 it is not the lowest unrestricted HFB vacuum, which would fill the sea.
@@ -19,6 +21,7 @@ See docs/dirac_bogoliubov.md for the documented model distinction.
 """
 
 from concurrent.futures import ThreadPoolExecutor
+from collections.abc import Mapping
 from math import fsum
 from numbers import Integral
 
@@ -35,15 +38,24 @@ def _hfb_matrix(block, mu):
     return np.block([[normal, block["delta"]], [block["delta"], -normal]])
 
 
-def _prepare_dirac(blocks, mass_mev, zero_tolerance, gap_tolerance, mu_tolerance, block_degeneracies=None):
+def _prepare_dirac(blocks, mass_mev, zero_tolerance, gap_tolerance, mu_tolerance,
+                   block_degeneracies=None, sea_band_counts=None):
     prepared = _prepare(blocks, zero_tolerance, block_degeneracies)
+    if sea_band_counts is not None:
+        if not isinstance(sea_band_counts, Mapping) or set(sea_band_counts) != set(prepared):
+            raise ValueError("sea_band_counts must provide exactly the normal block keys")
+        for key, count in sea_band_counts.items():
+            if (isinstance(count, (bool, np.bool_)) or not isinstance(count, Integral)
+                    or not 0 <= count <= prepared[key]["h"].shape[0]):
+                raise ValueError("sea_band_counts must contain integer dimensions within each block")
     lower_limit = -mass_mev+max(gap_tolerance, 100*mu_tolerance)
     physical_energies = []
-    for block in prepared.values():
+    for key, block in prepared.items():
         energies = block["energies"]
-        if np.min(np.abs(energies+mass_mev)) <= 1e-8:
+        if sea_band_counts is None and np.min(np.abs(energies+mass_mev)) <= 1e-8:
             raise ValueError("Normal Dirac eigenvalue lies at the -mass_mev band boundary")
-        sea_count = int(np.count_nonzero(energies < -mass_mev))
+        sea_count = (int(np.count_nonzero(energies < -mass_mev)) if sea_band_counts is None
+                     else int(sea_band_counts[key]))
         block["sea_count"] = sea_count
         block["delta_norm"] = float(np.max(np.abs(eigh(block["delta"], eigvals_only=True, check_finite=False))))
         d = block["delta_norm"]
@@ -270,7 +282,8 @@ def solve_dirac_bogoliubov(blocks, particle_number, mass_mev, *, number_toleranc
                           initial_bracket=None, zero_pairing_tolerance=1e-12,
                           degeneracy_tolerance=1e-10, minimum_dirac_gap_mev=1e-6,
                           block_degeneracies=None, chemical_potential_hint=None, block_workers=1,
-                          block_backend='scipy', block_driver='evr', number_residual_mode='trace'):
+                          block_backend='scipy', block_driver='evr', number_residual_mode='trace',
+                          sea_band_counts=None):
     """Full empty-sea Dirac-Nambu solution, optionally parallel across blocks.
 
     SciPy evaluates every complete spectrum with the same branch selector.
@@ -286,7 +299,7 @@ def solve_dirac_bogoliubov(blocks, particle_number, mass_mev, *, number_toleranc
         max_iterations=max_iterations, initial_bracket=initial_bracket, zero_pairing_tolerance=zero_pairing_tolerance,
         degeneracy_tolerance=degeneracy_tolerance, minimum_dirac_gap_mev=minimum_dirac_gap_mev,
         block_degeneracies=block_degeneracies, chemical_potential_hint=chemical_potential_hint,
-        number_residual_mode=number_residual_mode)
+        number_residual_mode=number_residual_mode, sea_band_counts=sea_band_counts)
     if block_driver == 'evd':
         from .dirac_blocks_native import DiracBlockBatch
         batch = DiracBlockBatch(int(block_workers), block_driver)
@@ -302,11 +315,14 @@ def _solve_dirac_bogoliubov(blocks, particle_number, mass_mev, *, number_toleran
                           initial_bracket=None, zero_pairing_tolerance=1e-12,
                           degeneracy_tolerance=1e-10, minimum_dirac_gap_mev=1e-6,
                           block_degeneracies=None, chemical_potential_hint=None, block_map=map, eigen_batch=None,
-                          number_residual_mode='trace'):
+                          number_residual_mode='trace', sea_band_counts=None):
     """Solve full real Dirac-Nambu blocks without filling the Dirac sea.
 
     blocks[kappa]=(h,Delta) uses the complete Dirac basis and h minus M, in
-    MeV. The normal cutoff h=-mass_mev fixes each sea band count. Selection
+    MeV. By default the normal cutoff h=-mass_mev fixes each sea band count.
+    ``sea_band_counts`` instead supplies the free-Dirac dimensions, keeping
+    the separated band empty through a zero total-energy crossing. The
+    normal and quasiparticle band gap guards remain mandatory. Selection
     is by that fixed count, NOT a fixed quasiparticle-energy cutoff: take
     the D-Nsea smallest positive E and Nsea deepest negative E. The final
     U,V have D columns, physical first and sea second. Their signed energies
@@ -342,7 +358,8 @@ def _solve_dirac_bogoliubov(blocks, particle_number, mass_mev, *, number_toleran
         if initial_bracket is not None:
             raise ValueError('Use either chemical_potential_hint or initial_bracket')
     prepared, lower_limit, physical_energies = _prepare_dirac(
-        blocks, mass_mev, zero_pairing_tolerance, minimum_dirac_gap_mev, chemical_potential_tolerance, block_degeneracies)
+        blocks, mass_mev, zero_pairing_tolerance, minimum_dirac_gap_mev,
+        chemical_potential_tolerance, block_degeneracies, sea_band_counts)
     capacity = sum(block["degeneracy"]*(block["h"].shape[0]-block["sea_count"]) for block in prepared.values())
     target = float(particle_number)
     if not 0 <= target <= capacity:

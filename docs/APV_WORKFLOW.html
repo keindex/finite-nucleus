@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+html,body{margin:0;padding:0}body{color:var(--foreground);font-family:var(--font-sans, sans-serif)}
+.flowchart{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(175px,1fr);column-gap:26px;align-items:center}
+.node{grid-column:1;border:1px solid var(--border);border-left:3px solid var(--primary);border-radius:var(--radius,8px);background:var(--card);padding:12px 14px}
+.heading{display:flex;gap:9px;align-items:baseline;font-size:16px;font-weight:600;line-height:1.4}
+.number{font-family:var(--font-mono,monospace);font-size:12px;color:var(--primary)}
+.detail{margin-top:5px;font-size:13px;line-height:1.55;color:var(--muted-foreground)}
+.formula{margin-top:6px;font-size:12px;line-height:1.6;font-family:var(--font-mono,monospace);color:var(--foreground);overflow-wrap:anywhere}
+.down{grid-column:1;text-align:center;height:27px;line-height:27px;color:var(--muted-foreground);font-size:21px}
+.side{grid-column:2;position:relative;padding:11px 12px;border:1px solid var(--border);border-radius:var(--radius,8px);background:var(--secondary);font-size:13px;line-height:1.6}
+.side::before{position:absolute;left:-24px;top:calc(50% - 15px);font-size:22px;line-height:30px;color:var(--muted-foreground);content:"←"}
+.side.out{border-style:dashed;background:transparent}.side.out::before{content:"⇢"}
+.side strong{display:block;font-size:13px;font-weight:600;margin-bottom:3px}
+.side small{display:block;margin-top:5px;color:var(--muted-foreground);font-size:11px}
+.notes{margin:12px 0 0;font-size:12px;line-height:1.65;color:var(--muted-foreground)}
+@media(max-width:520px){.flowchart{grid-template-columns:1fr;row-gap:0}.node{grid-column:1!important;grid-row:auto!important}.down{grid-row:auto!important}.side{grid-column:1!important;grid-row:auto!important;margin:7px 0 10px 20px}.side::before{display:none}.heading{font-size:15px}}
+</style></head><body><figure style="margin:0" aria-label="RHFB 正常密度到 A_PV 的计算流程">
+<div class="flowchart">
+<div class="node" data-node="rhfb_state" style="grid-row:1"><div class="heading"><span class="number">01</span><span>读取已收敛 RHFB 状态</span></div><div class="detail">正常密度矩阵 ρ<sub>nκ</sub>、ρ<sub>pκ</sub>，以及原 HO 基参数</div><div class="formula">state.npz · resolved_config.json</div></div><div class="down" aria-hidden="true" style="grid-row:2">↓</div>
+<div class="node" data-node="radial_currents" style="grid-row:3"><div class="heading"><span class="number">02</span><span>重建径向核电流</span></div><div class="detail">占据加权的 G² + F² 与 2GF；积分检查 N、Z</div><div class="formula">load_currents</div></div><div class="down" aria-hidden="true" style="grid-row:4">↓</div>
+<div class="node" data-node="nuclear_factors" style="grid-row:5"><div class="heading"><span class="number">03</span><span>构造电荷与弱形状因子</span></div><div class="detail">F<sub>V</sub>、F<sub>T</sub> 与核子形状因子组合，保留自旋轨道项并归一化总弱电荷</div><div class="formula">F<sub>ch</sub>(q) · F<sub>W</sub>(q)</div></div><aside class="side out" data-node="plane_wave_check" style="grid-row:5"><strong>PWBA 校验支路</strong>同一组形状因子 → Born 公式及其接受度平均<small>仅作交叉检查，不回填正式结果</small></aside><div class="down" aria-hidden="true" style="grid-row:6">↓</div>
+<div class="node" data-node="scattering_potentials" style="grid-row:7"><div class="heading"><span class="number">04</span><span>反变换并构造电子势场</span></div><div class="detail">得到 ρ<sub>ch</sub>(r)、ρ<sub>W</sub>(r)，再计算库仑势 V(r) 和弱轴矢势 A(r)</div><div class="formula">A(r) = G<sub>F</sub> ρ<sub>W</sub>(r) / (2√2)</div></div><div class="down" aria-hidden="true" style="grid-row:8">↓</div>
+<div class="node" data-node="distorted_waves" style="grid-row:9"><div class="heading"><span class="number">05</span><span>求解电子 Dirac 分波</span></div><div class="detail">库仑势保留全阶，弱势保留一阶；匹配解析库仑解，得到相移及弱响应</div><div class="formula">H<sub>±</sub> = α·p + V ± A</div></div><aside class="side " data-node="kinematic_input" style="grid-row:9"><strong>电子运动学输入</strong>⁴⁸Ca：2180 MeV<br>²⁰⁸Pb：953 MeV<small>实验室系 ↔ 质心系</small></aside><div class="down" aria-hidden="true" style="grid-row:10">↓</div>
+<div class="node" data-node="angle_asymmetry" style="grid-row:11"><div class="heading"><span class="number">06</span><span>计算逐角不对称度和截面</span></div><div class="detail">分波求和得到电磁振幅 f₀ 与弱振幅 f<sub>W</sub>，计算干涉项</div><div class="formula">A<sub>PV</sub>(θ) ≃ 2 Re(f₀* f<sub>W</sub>) / |f₀|²</div></div><div class="down" aria-hidden="true" style="grid-row:12">↓</div>
+<div class="node" data-node="acceptance_average" style="grid-row:13"><div class="heading"><span class="number">07</span><span>折叠实验角接受度</span></div><div class="detail">截面转回实验室系，按官方角接受度逐 bin 加权</div><div class="formula">w<sub>b</sub> = sinθ<sub>b</sub> · ε<sub>b</sub> · (dσ/dΩ)<sub>lab,b</sub></div></div><aside class="side " data-node="official_acceptance" style="grid-row:13"><strong>官方接受度 ε(θ)</strong>CREX / PREX-II<br>100 个等宽角度 bin<small>角步长 0.05°</small></aside><div class="down" aria-hidden="true" style="grid-row:14">↓</div>
+<div class="node" data-node="final_output" style="grid-row:15"><div class="heading"><span class="number">08</span><span>输出平均 A<sub>PV</sub></span></div><div class="detail">保存 Ca48、Pb208 的平均值、逐角结果和输入校验值</div><div class="formula">⟨A<sub>PV</sub>⟩ = Σ w<sub>b</sub>A<sub>b</sub> / Σ w<sub>b</sub> → ×10⁹ ppb</div></div>
+</div><figcaption class="notes">实线为正式库仑畸变结果路径，虚线为平面波校验支路。采用无质量电子和一阶弱势；核密度尚未去除整体质心运动。γ-Z 修正近似为总弱电荷的整体归一化。</figcaption></figure></body></html>

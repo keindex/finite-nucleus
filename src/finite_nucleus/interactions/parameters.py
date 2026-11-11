@@ -11,6 +11,8 @@ https://doi.org/10.1103/PhysRevC.76.034314 (arXiv:0706.3497v1).
 from dataclasses import dataclass
 import math
 
+from finite_nucleus.constants import HBARC
+
 
 PARAMETER_SOURCE = "https://arxiv.org/abs/nucl-th/0608009v4"
 BENCHMARK_SOURCE = "https://doi.org/10.1103/PhysRevC.78.065805"
@@ -225,13 +227,20 @@ def _global_rational_rhf_base() -> DDParameters:
     )
 
 
-PARAMETER_SETS = {    "RHF-NK1": DDParameters(
+PARAMETER_SETS = {
+    # Li et al., arXiv:2608.13902v1, Table I and Eq. (2). The rho0
+    # amplitude reading is supported by Table II; the literal zero-density
+    # alternative is explicit in li2026_delta.build_model. Unspecified
+    # masses use the documented repository convention, not a paper quote.
+    "RHF-NK1": DDParameters(
         name="RHF-NK1", rho0=0.1550,
         M=938.9, m_sigma=541.4493, m_omega=783.0, m_rho=769.0, m_pi=138.0,
-        g_sigma=8.854173, g_omega=10.497792, g_rho=4.259500, f_pi=1.324800,
+        g_sigma=8.181400, g_omega=10.044600, g_rho=4.259500, f_pi=1.324800,
         a_sigma=0.896400, b_sigma=12.153800, c_sigma=10.820200, d_sigma=0.175500,
         a_omega=0.938600, b_omega=3.237900, c_omega=3.004500, d_omega=0.333100,
-        a_rho=0.952000, a_pi=1.484500, kappa_rho=2.470700, a_rho_tensor=0.227500,
+        a_rho=0.952000, a_pi=1.484500,
+        kappa_rho=(1.1059 * 2.0 * 938.9 / HBARC) / 4.2595,
+        a_rho_tensor=0.227500,
     ),
 
     # Chen & Piekarewicz, PRC 90, 044305 (2014), Table I, FSU convention.

@@ -6,7 +6,9 @@ from importlib import import_module
 _EXPORTS = {
     "get_parameters": (".interactions.parameters", "get_parameters"),
     "MatterResult": (".solvers.matter", "MatterResult"),
+    "MatterSpectrumResult": (".solvers.matter", "MatterSpectrumResult"),
     "solve_matter": (".solvers.matter", "solve_matter"),
+    "solve_matter_spectrum": (".solvers.matter", "solve_matter_spectrum"),
     "solve_spherical": (".solvers.spherical", "solve_spherical"),
     "solve_rhfb": (".solvers.rhfb", "solve_rhfb"),
 }

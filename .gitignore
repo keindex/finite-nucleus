@@ -53,22 +53,9 @@ img/
 *.log
 *.prof
 *.lprof
-
+references/
 # Reproducible validation runs; keep compact checks and baseline data.
-/validation/configuration_upgrade/*
-!/validation/configuration_upgrade/checks.json
-/validation/python_configuration_upgrade/*
-!/validation/python_configuration_upgrade/checks.json
-/validation/default_run_results/
-/validation/recheck_*/
-/validation/*_status.jsonl
-/validation/rh_batch.jsonl
-/validation/results/*/history.json
-/validation/results/*/iterations.jsonl
-/validation/results/*/run_metadata.json
-/validation/results/*/status.json
-/validation/results/*/state.npz
-/validation/results/*/profiles.npz
+validation/
 
 # Downloaded papers; retain citation indexes, download URLs and checksums.
 /references/**/*.pdf
@@ -86,3 +73,5 @@ img/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+presentations/

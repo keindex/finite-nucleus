@@ -34,6 +34,8 @@ python run.py input.json --dry-run
 
 配置校验与计算输出分别集中在 `config/resolution.py` 和 `config/runtime.py`；根目录脚本保留直接运行入口。绘图模块按需加载 Matplotlib。
 
+核物质的动量相关单粒子谱使用 `from finite_nucleus import solve_matter_spectrum`。含 δ 参数的饱和密度、自能及 rho 张量通道分解可运行 `python scripts/calculate_saturation_spectrum.py --output output/saturation_spectrum_new --plot`，定义、数值检验和 Python 接口见[核物质单粒子谱](docs/MATTER_SPECTRUM.md)。
+
 ## 内置文献参数
 
 | 类型 | 名称 |
@@ -68,7 +70,27 @@ python run.py input.json --dry-run
 
 完整配置模板为 examples/full_rhf.json、full_rhfb.json、full_rhb.json；所有开关和单位见 docs/CONFIGURATION.md。未知配置项报错，不静默忽略。原始文献及约定转换见 docs/PARAMETERS.md，数值快照在 parameters/。自定义参数使用 parameter_overrides，输出会记录；它不再代表原文献相互作用。
 
+## δ 介子与 PKO/PKA 比较
+
+本分支支持 Li 等人 arXiv:2608.13902v1 表 I 的 RHF-NK1、RHF-NK2 及含 δ 重拟合参数，先核查表 II 的核物质性质，再与 PKO1/2/3、PKA1 进行匹配数值设置的有限核 RHFB 对照：
+
+```bash
+python scripts/check_li2026_matter.py --output validation/li2026_matter_new
+python scripts/run_delta_comparison.py --output output/li2026_delta_new --amplitude-reference rho0 --workers 4 --plot
+```
+
+论文未拟合有限核，部分质量也未列出，计算属于明确记录补充假设的有限核外推。参数参考密度歧义、质量假设、物理测试、输出定义及续跑方式见 [δ 介子比较说明](docs/DELTA_COMPARISON.md) 和 [论文研究记录](docs/DELTA_MESON_PAPER.md)。原始 PKO/PKA 参数保持不变。
+
+RHFB 理论、开壳层配对、双核子分离能及实验比较的汇报材料与复现入口见 [PPT 说明](presentations/rhfb_delta/README.md)。实验数值保留原文评估误差，模型结论只覆盖本批次球形 RHFB 算例。
+
 ## 输出与验证
+
+Ca48、Pb208 的宇称破坏电子散射可用已有 RHFB 状态后处理：
+`python scripts/calculate_apv.py --output validation/apv_new`。
+计算包含库仑畸变、相对论单体自旋轨道电流及官方 CREX/PREX-II 角接受度折叠，
+需要可选依赖 `pip install -e ".[pv]"`。
+公式、运动学、运行参数及未去除核密度质心运动等近似见
+[宇称破坏散射说明](docs/PARITY_VIOLATING.md)。
 
 每次使用新的输出目录，非空目录拒绝覆盖。保存完整配置、参数、能量分解、半径、粒子数、配对能/能隙/化学势、逐步残差、密度 CSV/NPZ 及最终态 NPZ。失败写入 status.json、traceback 并返回非零退出码。新增 state.npz 读盘重启及定期保存；旧版仅供后处理的 NPZ 不可直接重启。
 
